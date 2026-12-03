@@ -1,6 +1,6 @@
 ---
 title: "AI Can Help Us Build Faster. Can It Help Us Think Better?"
-description: "A personal perspective on product leadership, rapid AI prototyping, and why the real opportunity is better judgment rather than simply more output."
+description: "Reflections on building with AI, learning from small experiments, and the responsibility that comes with being able to build more."
 publishDate: 2026-12-03
 tags:
   - AI Strategy
@@ -8,52 +8,38 @@ tags:
   - Innovation
 ---
 
-There is something wonderfully strange about being a product leader right now. An idea that might once have required a long specification, several meetings and a handoff can sometimes become something you can actually click on before your coffee gets cold.
+I have two websites that I'm constantly trying to improve. One is this little corner of the internet, and the other is [Polaris Shift](https://polarisshift.com), where I explore AI strategy. This week, of all the exciting things we could have worked on, one of the first improvements we made to this website was the search box.
 
-I love that possibility. But I am not sure the most interesting part is the speed.
+Very glamorous, I know.
 
-Jon Radoff's March 2026 essay [Ship Your Strategy](https://meditations.metavert.io/p/ship-your-strategy) argues that product leadership is becoming more hands-on as AI shortens the path from an idea to a working product. LinkedIn's own [August 2025 explanation of its Full Stack Builder model](https://www.linkedin.com/pulse/bringing-full-stack-builder-life-tomer-cohen-gy5nf) offers a concrete example: it introduced plans for an associate product builder program and described how AI-assisted prototyping could change its development process.
+The original search code constructed pieces of HTML from the search results. We changed it to display the text directly, which is a safer way to handle that content. Nothing dramatic happened to the design. We also added an automated build check, and the work went into a separate development branch for testing before touching the live website.
 
-Both ideas are worth taking seriously. Where I would add a little nuance is in what we choose to celebrate.
+I bring this up because, as much as I enjoy coming up with new ideas for these websites, I'm equally interested in what this process can teach me about my work as a product leader. A few years ago, I wouldn't have imagined having quite this much freedom to experiment with my own corner of the internet.
 
-## A prototype is not a strategy
+## About that PowerPoint deck
 
-Imagine a team exploring an AI shopping assistant. In an afternoon, it builds a convincing experience that recommends products and answers questions. The demo works. Everyone is excited. The team has accomplished something meaningful.
+I came across Jon Radoff's March 2026 article [Ship Your Strategy](https://meditations.metavert.io/p/ship-your-strategy), in which he argues that a traditional product strategy deck can become a liability when someone else can prototype the idea while you're still trying to get everyone aligned on it.
 
-But what did it learn?
+There's something to that. In August 2025, Tomer Cohen also described [LinkedIn's approach to full-stack builders](https://www.linkedin.com/pulse/bringing-full-stack-builder-life-tomer-cohen-gy5nf), an effort to bring traditionally separate parts of product development closer together with AI. What I found particularly interesting in his piece was the emphasis on empathy and judgment alongside the technical work. Those are skills I hope we spend more time developing.
 
-Did customers actually want help choosing a product? Would they trust the recommendation? Could they recover if the assistant misunderstood them? Did the experience make a difficult decision easier, or did it merely make the interface look more impressive?
+I do have a little sympathy for the poor PowerPoint deck, though. Sometimes the difficult part of a product decision is getting a room of people to understand the same problem. I can generate a beautiful prototype and still be wrong about what customers need, how much it will cost to maintain, or whether it fits into their lives.
 
-Those questions do not become less important because a prototype is easier to build. They become more important because we can now build so many of them.
+And now I can be wrong considerably faster!
 
-The real opportunity is to make the distance between an assumption and useful evidence shorter. A prototype is a way to ask a better question, not an answer in itself.
+## What would we actually learn?
 
-## A small experiment in my own backyard
+Suppose we're building an AI shopping assistant. It's a hypothetical example, although it's a subject I spend a lot of time thinking about.
 
-I am approaching my personal website and [Polaris Shift](https://polarisshift.com) as living projects. I want to explore what becomes possible when AI helps me move from a thought to a concrete experiment, while keeping the discipline of reviewing the work, checking the result and protecting the experience that already exists.
+Say we have a working demo by Friday. A customer tells the assistant they need a pair of shoes for a wedding, and it finds a lovely pair. I'd be interested in putting that experience in front of someone who really has a wedding to attend. Maybe they love the recommendation but they're nervous about the fit. Maybe delivery is the only thing they care about because the wedding is in three days.
 
-Even the unglamorous work matters. A build check will never be as exciting as a beautiful new interactive feature. But it gives us a reason to trust that the next experiment has not quietly broken something else.
+Suddenly, we might have something quite different to work on next week. The team that adds another ten features to the assistant might be missing the opportunity to help that person feel confident that their shoes will arrive and fit.
 
-I find that a useful reminder for product leadership more broadly. The goal is not to remove every checkpoint. It is to remove the waiting that adds no value and preserve the checks that protect people.
+If we can use AI to get to that conversation sooner, that's genuinely exciting to me. I'd love to see teams spend some of the time they're saving on implementation sitting with customers and listening to what happens when those ideas meet the real world.
 
-## Three questions before the next experiment
+We also need to be thoughtful about where an experiment ends. I can afford to try a few unusual ideas on my personal website. An assistant that can spend somebody else's money has a completely different set of responsibilities. I wouldn't want those two experiments to have the same path into production.
 
-If AI makes it easier to create something, I would ask three questions before creating more of it.
+There's a lot I want to learn about this new way of building. I'm particularly curious about whether product managers will become better partners to engineers, designers and researchers as we get a little closer to each other's work. I hope so. Some of the best parts of product management involve learning from people who approach the same problem very differently from you.
 
-1. **What uncertainty are we trying to reduce?** Name the assumption before building the prototype.
-2. **What evidence could change our minds?** A beautiful demo is not enough. Decide what observation would cause the team to continue, adjust or stop.
-3. **Who is affected if we are wrong?** A disposable experiment and an agent that makes a consequential decision require very different safeguards.
+For now, I'll keep playing with my websites, testing things, and sharing what I discover. If you're experimenting with a different way of building products on your team, I'd genuinely love to hear how it's going, including the things that haven't worked.
 
-These are not new product principles. What is new is the opportunity to practice them more frequently and at lower cost in some settings.
-
-## The human skill I hope we keep
-
-I do not think the future requires every product manager to become a software engineer. Nor do I think engineers, designers or researchers become less important. I hope we become more curious about one another's crafts, more willing to get our hands dirty, and less precious about our first ideas.
-
-There will still be difficult conversations. There will still be competing priorities, people to listen to and trade-offs that cannot be delegated to a model.
-
-Perhaps the most valuable product leader in the AI era is not the person who produces the most prototypes. Perhaps it is the person who knows which prototype is worth building, what it can teach us, and when the kindest or smartest decision is not to build it at all.
-
-That is the kind of builder I would like to become.
-
-*Further reading: [Jon Radoff, Ship Your Strategy (March 23, 2026)](https://meditations.metavert.io/p/ship-your-strategy); [Tomer Cohen, How We Are Redefining Product Development at LinkedIn (August 4, 2025)](https://www.linkedin.com/pulse/bringing-full-stack-builder-life-tomer-cohen-gy5nf). The shopping assistant scenario is hypothetical. The views here are personal.*
+*Sources: [Jon Radoff, Ship Your Strategy, March 23, 2026](https://meditations.metavert.io/p/ship-your-strategy); [Tomer Cohen, Bringing the Full Stack Builder to Life, August 4, 2025](https://www.linkedin.com/pulse/bringing-full-stack-builder-life-tomer-cohen-gy5nf). The views expressed are personal.*
