@@ -21,3 +21,60 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Install isolated browser test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/site-smoke" --no-package-lock --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/site-smoke/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test homepage search in desktop and mobile Chromium
+        env:
+          NODE_PATH: ${{ runner.temp }}/site-smoke/node_modules
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > "$RUNNER_TEMP/site-preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true; cat "$RUNNER_TEMP/site-preview.log"' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4321/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4321/ >/dev/null
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+                const page = await browser.newPage({ viewport });
+                const response = await page.goto('http://127.0.0.1:4321/');
+                assert.ok(response?.ok(), 'Homepage must return HTTP success');
+                const input = page.locator('#global-search-input');
+                const results = page.locator('#search-results');
+                await input.fill("Innovator's Dilemma");
+                await results.getByText("The Innovator's Dilemma", { exact: true }).waitFor({ state: 'visible' });
+                assert.equal(await results.locator('a').first().getAttribute('href'), '/library');
+                await input.fill('overwhelming leverage');
+                await results.getByText('Good Strategy Bad Strategy', { exact: true }).waitFor({ state: 'visible' });
+                await input.fill('Executive Leadership');
+                await results.getByText('Good Strategy Bad Strategy', { exact: true }).waitFor({ state: 'visible' });
+                const markup = '<img src=x onerror=window.__searchInjected=1>';
+                await input.fill(markup);
+                await results.getByText(markup, { exact: true }).waitFor({ state: 'visible' });
+                assert.equal(await results.locator('img').count(), 0, 'Query must be rendered as plain text');
+                assert.equal(await page.evaluate(() => window.__searchInjected), undefined);
+                await input.fill('');
+                await results.waitFor({ state: 'hidden' });
+                await input.fill("Innovator's Dilemma");
+                await results.waitFor({ state: 'visible' });
+                await input.press('Tab');
+                assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'BUTTON');
+                await page.keyboard.press('Tab');
+                assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '/library');
+                await page.locator('h1').click();
+                await results.waitFor({ state: 'hidden' });
+                assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'Homepage must not overflow horizontally');
+                console.log('Search smoke tests passed at ' + viewport.width + 'px');
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
