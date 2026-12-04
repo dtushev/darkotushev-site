@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +37,7 @@ jobs:
             sleep 1
           done
           curl --fail --silent http://127.0.0.1:4321/ >/dev/null
-          node <<'NODE'
+          node --input-type=commonjs <<'NODE'
           const assert = require('node:assert/strict');
           const { chromium } = require('playwright');
           (async () => {
