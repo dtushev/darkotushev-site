@@ -20,6 +20,27 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Report dependency audit (all and production)
+        run: |
+          for scope in all production; do
+            args=()
+            if [ "$scope" = production ]; then args+=(--omit=dev); fi
+            status=0
+            npm audit "${args[@]}" --json > "$RUNNER_TEMP/audit-$scope.json" || status=$?
+            echo "Audit scope: $scope; exit: $status"
+            node --input-type=commonjs - "$RUNNER_TEMP/audit-$scope.json" <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          if (report.error || !report.metadata) {
+            console.log('Audit unavailable:', JSON.stringify(report.error || {}));
+          } else {
+            console.log('Counts:', JSON.stringify(report.metadata.vulnerabilities));
+            for (const [name, v] of Object.entries(report.vulnerabilities || {})) {
+              console.log(JSON.stringify({name, severity:v.severity, direct:v.isDirect, via:v.via, nodes:v.nodes, fix:v.fixAvailable}));
+            }
+          }
+          NODE
+          done
       - run: npm run build
       - name: Install isolated browser test tooling
         run: |
