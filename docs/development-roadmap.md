@@ -6,8 +6,8 @@ Make darkotushev.com a living, human-centered professional portfolio. Preserve t
 ## Prioritized backlog
 | Priority | Work | Status / acceptance |
 | --- | --- | --- |
-| P0 | Homepage search safety (PR #1) | Source reviewed; earlier candidate build passed; full browser check pending |
-| P0 | Automated build checks | Earlier candidate build passed; expanded browser workflow pending execution |
+| P0 | Homepage search safety (PR #1) | Source reviewed; desktop/mobile browser smoke tests passed on 5b8f620; audit review pending |
+| P0 | Automated build checks | Build and Chromium tests passed on 5b8f620; audit reporting added |
 | P0 | Release process | Verify preview, then merge only after checks and review; confirm live deployment |
 | P1 | Baseline site audit | Inventory pages, mobile usability, accessibility, metadata, links and performance |
 | P1 | Homepage professional positioning | Preserve personal introduction; make professional expertise and career route clear |
@@ -40,3 +40,8 @@ Make darkotushev.com a living, human-centered professional portfolio. Preserve t
 - Pinned CI runner to Ubuntu 24.04 and explicitly selected CommonJS for the inline Node smoke script, preserving the existing test assertions. Workflow commit 9d21d1abed89b5e5509f61c47eb3256f3aa31d83; fresh checks pending. No production merge.
 - npm ci also reported 22 dependency vulnerabilities (8 moderate, 14 high); investigate dependency paths and runtime exposure before release, without forced upgrades. Build warned about chunks over 500 kB; add to performance audit. Neither finding is proof of an exploitable live vulnerability.
 - PR #2 remains draft with successful Cloudflare preview; no editorial release today. Next: inspect fresh CI and audit findings before deciding release readiness.
+
+### 2026-12-05
+- Main remains cd2b7d8d6a963abe8a1d911ccc0d18796de6afce; PRs #1 and #2 remain open drafts. Reviewed PR #1 source diff and CI job 145066956854 for candidate 5b8f62003e1d833a1735605f7917bbd6f15638ab. Build and Cloudflare check succeeded; actual execution logs confirm search smoke tests passed at 1280px and 390px, including plain-text markup input, keyboard tab order, matching and clearing results, and horizontal overflow assertion. Hosted preview not independently browser-tested.
+- npm ci still reports 22 vulnerabilities (8 moderate, 14 high). Dependabot alerts endpoint is not supported by available GitHub access. Added read-only npm audit JSON reporting for all dependencies and production scope, including advisory details, paths and suggested fixes, in workflow commit c50364b815bc60c17a2dcb1a44dced006eea77c7. No dependency upgrades or production merge. Audit output and new checks pending; assess actual exposure before release. Node action deprecation and large bundle warning remain maintenance items.
+- PR #2 remains draft; Cloudflare preview successful, author review pending. No new article today.
