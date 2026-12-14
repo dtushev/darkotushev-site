@@ -196,23 +196,39 @@ I share the everyday tools, workflows, and books that help me make sense of new 
                 item.category.toLowerCase().includes(query)
             );
 
-            // Render Results
+            // Render results as text instead of interpreting content as HTML.
+            resultsContainer.replaceChildren();
             if (filtered.length > 0) {
-                resultsContainer.innerHTML = filtered.map(item => `
-                    <a href="${item.url}" class="block p-4 border-b last:border-b-0 border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
-                        <div class="text-xs font-bold text-blue-600 dark:text-blue-400 mb-1 uppercase tracking-wider">${item.category}</div>
-                        <div class="font-semibold text-[#18181B] dark:text-[#F4F4F5] mb-1">${item.title}</div>
-                        <div class="text-sm text-[#52525B] dark:text-[#A1A1AA] truncate">${item.description}</div>
-                    </a>
-                `).join('');
+                for (const item of filtered) {
+                    const link = document.createElement('a');
+                    link.href = item.url;
+                    link.className = 'block p-4 border-b last:border-b-0 border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors';
+
+                    const category = document.createElement('div');
+                    category.className = 'text-xs font-bold text-blue-600 dark:text-blue-400 mb-1 uppercase tracking-wider';
+                    category.textContent = item.category;
+
+                    const title = document.createElement('div');
+                    title.className = 'font-semibold text-[#18181B] dark:text-[#F4F4F5] mb-1';
+                    title.textContent = item.title;
+
+                    const description = document.createElement('div');
+                    description.className = 'text-sm text-[#52525B] dark:text-[#A1A1AA] truncate';
+                    description.textContent = item.description;
+
+                    link.append(category, title, description);
+                    resultsContainer.append(link);
+                }
             } else {
-                resultsContainer.innerHTML = `
-                    <div class="p-6 text-center text-[#52525B] dark:text-[#A1A1AA]">
-                        No frameworks or notes found for "<span class="font-semibold text-[#18181B] dark:text-[#F4F4F5]">${e.target.value}</span>".
-                    </div>
-                `;
+                const message = document.createElement('div');
+                message.className = 'p-6 text-center text-[#52525B] dark:text-[#A1A1AA]';
+                const term = document.createElement('span');
+                term.className = 'font-semibold text-[#18181B] dark:text-[#F4F4F5]';
+                term.textContent = e.target.value;
+                message.append('No frameworks or notes found for "', term, '".');
+                resultsContainer.append(message);
             }
-            
+
             // Show dropdown
             resultsContainer.classList.remove('opacity-0', 'invisible');
         });
