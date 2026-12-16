@@ -19,7 +19,16 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 ---
 
-<Layout title={`${article.data.title} | Darko Tushev`} description={article.data.description}>
+<Layout
+  title={`${article.data.title} | Darko Tushev`}
+  description={article.data.description}
+  headline={article.data.title}
+  ogType="article"
+  image={article.data.image}
+  publishedDate={article.data.publishDate}
+  modifiedDate={article.data.updatedDate}
+  tags={article.data.tags}
+>
 	<article class="flex flex-col items-start justify-center pt-10 pb-20 max-w-3xl mx-auto w-full">
 		
 		<a href="/articles" class="text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#F4F4F5] transition-colors mb-8">

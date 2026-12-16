@@ -7,6 +7,8 @@ const articles = defineCollection({
     title: z.string(),
     description: z.string(),
     publishDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    image: z.string().optional(),
     tags: z.array(z.string()).default([]),
   })
 });
