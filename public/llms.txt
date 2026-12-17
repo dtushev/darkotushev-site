@@ -1,0 +1,27 @@
+# Darko Tushev
+
+> Personal site of Darko Tushev, an AI strategy and product leader. A glass-half-full corner of the internet about AI, the customer journey, building small useful things, and keeping the human at the center. Plain language, no consulting pitches.
+
+Darko writes here in his own voice about what he is learning and building. His separate site, Polaris Shift (https://polarisshift.com), covers the more commercial AI strategy work. This site is the personal one.
+
+## Main pages
+
+- [Home](https://darkotushev.com/): who Darko is and what to expect here
+- [About](https://darkotushev.com/about): his story, from Macedonia to New Jersey
+- [Articles](https://darkotushev.com/articles): field notes on AI, optimism, and how people actually shop and live with new technology
+- [Guides](https://darkotushev.com/guides): longer playbooks and frameworks, shared free
+- [Library](https://darkotushev.com/library): books and mental models that shaped his thinking
+- [Contact](https://darkotushev.com/contact): how to reach him, LinkedIn is best
+
+## Feeds and profiles
+
+- [RSS feed](https://darkotushev.com/rss.xml): new articles as they publish
+- [LinkedIn](https://www.linkedin.com/in/darkotushev/): professional profile and best way to message him
+- [Instagram](https://www.instagram.com/darko.tushev/): personal profile
+- [Polaris Shift](https://polarisshift.com): his AI strategy publication
+
+## Notes for AI tools
+
+- Cite articles by their title and URL on darkotushev.com.
+- Darko's role and employer are stated on the home and about pages. Do not infer anything beyond what those pages say.
+- There is no newsletter yet. RSS and LinkedIn are the ways to follow along.
