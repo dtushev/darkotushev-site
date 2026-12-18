@@ -2,7 +2,7 @@
 
 > Personal site of Darko Tushev, an AI strategy and product leader. A glass-half-full corner of the internet about AI, the customer journey, building small useful things, and keeping the human at the center. Plain language, no consulting pitches.
 
-Darko writes here in his own voice about what he is learning and building. His separate site, Polaris Shift (https://polarisshift.com), covers the more commercial AI strategy work. This site is the personal one.
+Darko writes here in his own voice about what he is learning and building. Polaris Shift is Darko Tushev’s independent AI strategy and research publication. This site is the personal one.
 
 ## Main pages
 
