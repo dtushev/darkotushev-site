@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PlayfulHome from '../components/PlayfulHome.astro';
 import { getCollection } from 'astro:content';
 
 // Fetch the latest field notes for the grid
@@ -89,6 +90,8 @@ searchIndex.push(
             </div>
         </div>
     </section>
+
+    <PlayfulHome />
 
     <section class="py-16 border-t border-gray-200 dark:border-gray-800">
         <h2 class="text-sm font-bold text-[#2C7A7B] dark:text-[#4FD1C5] uppercase tracking-widest mb-6">
