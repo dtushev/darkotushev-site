@@ -124,8 +124,25 @@ const searchIndex = [
           fetchpriority="high"
         />
         <figcaption class="sticker">
-          <small>CHIEF MORALE OFFICER, ON DUTY</small>
-          Nemo has reviewed<br />this homepage. Approved.
+          <svg class="sticker-nemo" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" fill="#fffaf0"></circle>
+            <path d="M18 30 Q8 52 20 66 Q30 58 29 38 Q24 28 18 30Z" fill="#f1dfbc"></path>
+            <path d="M62 30 Q72 52 60 66 Q50 58 51 38 Q56 28 62 30Z" fill="#f1dfbc"></path>
+            <ellipse cx="40" cy="40" rx="24" ry="23" fill="#fffdf6"></ellipse>
+            <path d="M24 24 Q32 12 40 20 Q48 12 56 24 Q48 18 40 24 Q32 18 24 24Z" fill="#f7ecd4"></path>
+            <ellipse cx="40" cy="50" rx="13" ry="10" fill="#fffaf0"></ellipse>
+            <circle cx="31" cy="38" r="3.4" fill="#241610"></circle>
+            <circle cx="49" cy="38" r="3.4" fill="#241610"></circle>
+            <circle cx="32.2" cy="36.8" r="1.1" fill="#fff"></circle>
+            <circle cx="50.2" cy="36.8" r="1.1" fill="#fff"></circle>
+            <ellipse cx="40" cy="47" rx="5" ry="3.8" fill="#241610"></ellipse>
+            <path d="M40 51 Q40 56 34 56 M40 51 Q40 56 46 56" fill="none" stroke="#8a6b45" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M36 57 Q40 66 45 57 Q40 60 36 57Z" fill="#ff9d94"></path>
+          </svg>
+          <span>
+            <small>CHIEF MORALE OFFICER · ENGLISH CREAM, ON DUTY</small>
+            Nemo has reviewed<br />this homepage. Approved.
+          </span>
         </figcaption>
       </figure>
     </div>
@@ -225,37 +242,50 @@ const searchIndex = [
 
   <!-- ======================= NEMO FETCH ======================= -->
   <section class="wrap reveal tight-top" id="nemo">
-    <span class="k">Chief morale officer</span>
+    <span class="k">Chief morale officer · English cream golden</span>
     <h2>Nemo has been<br />waiting <em>for you.</em></h2>
     <p class="sub">
-      Click or tap anywhere on the beach to throw the ball. He takes this job
-      very seriously. Five fetches earns a badge, ten unlocks legend status.
+      Click or tap anywhere on the beach to throw the ball. Nemo is a completely
+      white English cream golden retriever, and every return comes with a tiny
+      technology pep talk. Five fetches earns a badge, ten unlocks legend status.
     </p>
     <div class="game" id="game" role="application" aria-label="Play fetch with Nemo. Activate the throw button or tap the beach.">
       <div class="game-hud">
         <span class="pill" id="fetch-score" aria-live="polite">Fetches: 0</span>
         <span class="pill" id="fetch-badge">Badge: Warming up</span>
-        <span class="pill" id="fetch-mood">Nemo is ready</span>
+        <span class="pill" id="fetch-mood">Nemo is ready to boost morale</span>
       </div>
-      <svg id="dog" viewBox="0 0 140 95" aria-hidden="true">
-        <path d="M18 38 Q4 22 14 10 Q26 18 28 34" fill="#8a5a33"></path>
-        <ellipse cx="66" cy="48" rx="42" ry="24" fill="#c98a52"></ellipse>
-        <ellipse cx="66" cy="56" rx="34" ry="16" fill="#e8bd8d"></ellipse>
-        <circle cx="108" cy="34" r="22" fill="#c98a52"></circle>
-        <path d="M96 16 Q86 38 98 48 Q110 40 106 14Z" fill="#6f4322"></path>
-        <ellipse cx="126" cy="42" rx="13" ry="9" fill="#e8bd8d"></ellipse>
-        <circle cx="136" cy="39" r="4.5" fill="#241610"></circle>
-        <circle cx="112" cy="30" r="3.6" fill="#241610"></circle>
-        <circle cx="113.5" cy="28.5" r="1.2" fill="#fff"></circle>
-        <path d="M122 50 q6 8 14 3 l-2 9 q-9 2-13-5Z" fill="#ff8a7a"></path>
-        <g stroke="#a96f3d" stroke-width="9" stroke-linecap="round">
-          <path d="M38 66 L32 90"></path><path d="M54 68 L58 90"></path>
-          <path d="M84 68 L80 90"></path><path d="M98 64 L104 88"></path>
+      <svg id="dog" viewBox="0 0 170 112" aria-hidden="true">
+        <!-- Nemo: English cream golden retriever, completely white, fluffy feathering -->
+        <path d="M30 52 Q6 44 4 20 Q18 16 28 30 Q20 24 12 28 Q24 34 30 42 Q22 40 14 46 Q26 52 34 58Z" fill="#fffaf0" stroke="#e8d9bd" stroke-width="2"></path>
+        <path d="M34 58 Q28 38 52 30 Q86 20 112 34 Q128 42 124 60 Q122 74 104 78 L92 72 L84 80 L72 73 L60 81 L50 73 L38 79 Q30 70 34 58Z" fill="#fffdf6" stroke="#e8d9bd" stroke-width="2"></path>
+        <path d="M44 72 Q58 84 76 82 Q96 84 108 70 Q96 90 74 90 Q52 90 44 72Z" fill="#f7ecd4"></path>
+        <path d="M104 38 Q118 26 132 34 Q140 48 130 62 Q118 76 102 68 Q92 52 104 38Z" fill="#fffdf6" stroke="#e8d9bd" stroke-width="2"></path>
+        <path d="M108 30 Q96 52 106 72 Q118 66 118 44 Q116 30 108 30Z" fill="#f1dfbc"></path>
+        <path d="M112 38 Q106 54 111 66" fill="none" stroke="#e0c491" stroke-width="3" stroke-linecap="round"></path>
+        <ellipse cx="140" cy="54" rx="17" ry="12" fill="#fffaf0"></ellipse>
+        <ellipse cx="154" cy="50" rx="6" ry="5" fill="#241610"></ellipse>
+        <circle cx="128" cy="44" r="4" fill="#241610"></circle>
+        <circle cx="129.5" cy="42.5" r="1.3" fill="#fff"></circle>
+        <path d="M138 62 Q146 68 154 62" fill="none" stroke="#8a6b45" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M142 64 Q146 78 154 66 Q148 70 142 64Z" fill="#ff9d94"></path>
+        <path d="M104 66 Q112 78 104 90 Q96 78 100 64Z" fill="#f7ecd4"></path>
+        <g stroke="#fffdf6" stroke-width="11" stroke-linecap="round">
+          <path d="M48 78 L42 104"></path><path d="M66 80 L70 104"></path>
+          <path d="M96 78 L92 104"></path><path d="M112 74 L120 102"></path>
         </g>
-        <path d="M92 24 q10-6 18 0 l-3 8 q-8-5-15 0Z" fill="#0d7377"></path>
+        <g stroke="#e8d9bd" stroke-width="2" stroke-linecap="round" fill="none">
+          <path d="M42 92 L36 100 M70 92 L76 100 M92 92 L86 100 M118 90 L126 98"></path>
+        </g>
+        <g fill="#fffaf0" stroke="#e8d9bd" stroke-width="1.6">
+          <ellipse cx="40" cy="106" rx="9" ry="5"></ellipse><ellipse cx="72" cy="106" rx="9" ry="5"></ellipse>
+          <ellipse cx="90" cy="106" rx="9" ry="5"></ellipse><ellipse cx="123" cy="104" rx="9" ry="5"></ellipse>
+        </g>
+        <path d="M102 34 Q116 26 128 34 L124 44 Q114 38 105 44Z" fill="#0d7377"></path>
+        <circle cx="116" cy="46" r="5" fill="#ffd166" stroke="#d98f18" stroke-width="1.6"></circle>
       </svg>
       <div id="ball" aria-hidden="true"></div>
-      <div id="speech" aria-hidden="true"></div>
+      <div id="speech" role="status" aria-live="polite"></div>
       <button class="throw-btn" id="throw-btn" type="button">Throw the ball 🎾</button>
     </div>
   </section>
@@ -438,8 +468,10 @@ const searchIndex = [
     border:8px solid #fffaf0;box-shadow:0 34px 80px rgba(122,52,31,.4);display:block;background:#f2c98a}
   @media(max-width:880px){.porch .photo img{aspect-ratio:16/10;border-radius:28px}}
   .porch .sticker{position:absolute;left:-12px;bottom:30px;background:var(--sun);color:#173a3a;font-weight:800;
-    padding:12px 16px;border-radius:16px;transform:rotate(-5deg);box-shadow:0 12px 30px rgba(0,0,0,.25);
-    font-size:14px;line-height:1.3}
+    padding:10px 16px 10px 10px;border-radius:20px;transform:rotate(-5deg);box-shadow:0 12px 30px rgba(0,0,0,.25);
+    font-size:14px;line-height:1.3;display:flex;align-items:center;gap:11px;max-width:92%}
+  .porch .sticker-nemo{width:58px;height:58px;flex:none;border-radius:50%;
+    box-shadow:0 4px 14px rgba(23,58,58,.25);background:#fffaf0}
   .porch .sticker small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.1em}
   .porch .hero-hint{position:absolute;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);margin:0;
     color:#d8f3ee;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
@@ -541,12 +573,16 @@ const searchIndex = [
   .porch.night .game{background:linear-gradient(#0a1e35 0 56%,#27404a 56% 73%,#0a3542 73%)}
   .porch .game-hud{position:absolute;z-index:5;top:18px;left:20px;right:20px;display:flex;gap:9px;flex-wrap:wrap;pointer-events:none}
   .porch .pill{background:#fffdf4;color:#173a3a;border-radius:999px;padding:9px 15px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(23,58,58,.15)}
-  .porch #dog{position:absolute;width:128px;bottom:58px;left:40px;z-index:3;filter:drop-shadow(0 10px 8px rgba(122,74,31,.3));pointer-events:none}
+  .porch #dog{position:absolute;width:152px;bottom:52px;left:40px;z-index:3;filter:drop-shadow(0 10px 8px rgba(122,74,31,.28));pointer-events:none}
   .porch #ball{position:absolute;width:27px;height:27px;border-radius:50%;
     background:radial-gradient(circle at 35% 30%,#ffd166,#ff6b4a 65%);z-index:4;display:none;
     box-shadow:0 6px 12px rgba(0,0,0,.25);pointer-events:none}
-  .porch #speech{position:absolute;z-index:6;background:#fff;color:#173a3a;font-weight:800;padding:10px 14px;
-    border-radius:15px;font-size:14px;display:none;box-shadow:0 10px 24px rgba(0,0,0,.18);pointer-events:none;max-width:250px}
+  .porch #speech{position:absolute;z-index:6;background:#fff;color:#173a3a;font-weight:800;padding:12px 16px;
+    border-radius:18px;font-size:15px;line-height:1.35;display:none;box-shadow:0 10px 24px rgba(0,0,0,.18);pointer-events:none;max-width:300px}
+  .porch #speech::before{content:"NEMO · CHIEF MORALE OFFICER";display:block;font-family:"Space Mono",monospace;
+    font-size:9px;letter-spacing:.12em;color:#0d7377;margin-bottom:4px}
+  .porch #speech::after{content:"";position:absolute;left:34px;bottom:-8px;width:16px;height:16px;background:#fff;
+    transform:rotate(45deg);border-radius:3px}
   .porch .throw-btn{position:absolute;z-index:6;right:18px;bottom:18px;border:0;background:#173a3a;color:#fff;
     font-weight:800;padding:14px 20px;border-radius:999px;min-height:50px;box-shadow:0 14px 30px rgba(23,58,58,.35)}
   .porch .throw-btn:hover{transform:translateY(-2px)}
@@ -878,8 +914,39 @@ const searchIndex = [
   var score = 0, busy = false, dogX = 40;
   var best = Number(localStorage.getItem('nemo-best') || 0);
   if (best > 0) badgeEl.textContent = 'Your best: ' + best + ' fetches';
-  var lines = ['Got it! Again?', '10/10 throw. Probably.', 'I was built for this.',
-               'AI could never.', 'Beach cardio, done.', 'Tell Darko I earned a treat.'];
+  var lines = [
+    'Bug fetched. Morale deployed. Ship it.',
+    'Prompt received. Tail wagging. Humans still in charge.',
+    'Agent reporting back: you have got this.',
+    'North Star checked. Still shining. Keep going.',
+    'Glass half full. Ball fully fetched.',
+    'AI can draft it. You make it matter.',
+    'Small iteration, big wag. That is progress.',
+    'No bugs on this beach. Only features with sand.',
+    'Context loaded. Confidence up 100 percent.',
+    'Deploy kindness first. Then deploy the code.',
+    'Your roadmap called. It says take the next small step.',
+    'Model says maybe. Nemo says absolutely yes.',
+    'Fetch complete. Curiosity remains undefeated.',
+    'Automation fetched it. Human judgment brings it home.',
+    'Standup update: morale is green, tail is wagging.',
+    'If the star moved, we move with purpose.',
+    'Prototype fetched. Feedback next. Treats after.',
+    'Chief Morale Officer verdict: keep building, keep smiling.'
+  ];
+  var lineDeck = [], lastLine = '';
+  function nextLine() {
+    if (!lineDeck.length) {
+      lineDeck = lines.slice();
+      for (var i = lineDeck.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = lineDeck[i];
+        lineDeck[i] = lineDeck[j]; lineDeck[j] = t;
+      }
+      if (lineDeck[lineDeck.length - 1] === lastLine) lineDeck.reverse();
+    }
+    lastLine = lineDeck.pop();
+    return lastLine;
+  }
   function badgeFor(n) {
     return n >= 10 ? 'Badge: Legend 🏆' : n >= 5 ? 'Badge: Fetch Pro ⭐' :
            n >= 1 ? 'Badge: Friend of Nemo 🐾' : 'Badge: Warming up';
@@ -889,9 +956,9 @@ const searchIndex = [
     var r = game.getBoundingClientRect();
     tx = Math.max(34, Math.min(r.width - 44, tx));
     busy = true;
-    moodEl.textContent = 'Nemo is ON IT';
+    moodEl.textContent = 'Nemo is fetching morale';
     ball.style.display = 'block';
-    var sx = dogX + 92, sy = r.height - 148, landY = r.height - 88, start = performance.now();
+    var sx = dogX + 118, sy = r.height - 150, landY = r.height - 88, start = performance.now();
     (function fly(now) {
       var p = Math.min(1, (now - start) / (reduced ? 60 : 620));
       ball.style.left = (sx + (tx - sx) * p) + 'px';
@@ -900,30 +967,30 @@ const searchIndex = [
     })(start);
   }
   function chase(tx, r) {
-    var from = dogX, to = Math.max(6, Math.min(r.width - 138, tx - 90));
+    var from = dogX, to = Math.max(6, Math.min(r.width - 162, tx - 112));
     var st = performance.now(), dur = reduced ? 60 : Math.max(430, Math.abs(to - from) * 1.5);
     dog.style.transform = 'scaleX(' + (to < from ? -1 : 1) + ')';
     (function run(now) {
       var p = Math.min(1, (now - st) / dur), e = 1 - Math.pow(1 - p, 2);
       dogX = from + (to - from) * e;
       dog.style.left = dogX + 'px';
-      dog.style.bottom = (58 + Math.abs(Math.sin(p * 22)) * 13) + 'px';
+      dog.style.bottom = (52 + Math.abs(Math.sin(p * 22)) * 13) + 'px';
       if (p < 1) { requestAnimationFrame(run); return; }
-      dog.style.bottom = '58px';
+      dog.style.bottom = '52px';
       ball.style.display = 'none';
       score++;
       if (score > best) { best = score; localStorage.setItem('nemo-best', String(best)); }
       scoreEl.textContent = 'Fetches: ' + score;
       badgeEl.textContent = badgeFor(score);
-      moodEl.textContent = score >= 10 ? 'Legend status unlocked' : 'Nemo is ready';
-      speech.textContent = score === 10 ? '10 fetches! You are family now.' :
-                           score === 5 ? 'Badge earned. Nemo is thrilled.' :
-                           lines[(score - 1) % lines.length];
+      moodEl.textContent = score >= 10 ? 'Legend status unlocked' : 'Nemo is ready to boost morale';
+      speech.textContent = score === 10 ? '10 fetches. Legend status. Morale at maximum wag.' :
+                           score === 5 ? 'Badge earned. Nemo promotes you to Senior Fetch Engineer.' :
+                           nextLine();
       speech.style.display = 'block';
-      speech.style.left = Math.max(10, Math.min(r.width - 240, dogX + 42)) + 'px';
-      speech.style.bottom = '186px';
+      speech.style.left = Math.max(10, Math.min(r.width - 310, dogX + 36)) + 'px';
+      speech.style.bottom = '190px';
       if (score === 5 || score === 10) paws();
-      setTimeout(function () { speech.style.display = 'none'; busy = false; }, 1500);
+      setTimeout(function () { speech.style.display = 'none'; busy = false; }, 2800);
     })(st);
   }
   game.addEventListener('pointerdown', function (e) {
