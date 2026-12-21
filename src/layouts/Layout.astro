@@ -7,7 +7,10 @@ import ScrollNav from '../components/ScrollNav.astro';
 // This allows each page to pass in its own unique title and description for SEO!
 const {
     title = "Darko Tushev",
-    description = "Enterprise AI & Agentic Commerce"
+    description = "Enterprise AI & Agentic Commerce",
+    // Immersive pages (the homepage) bring their own full-bleed chrome:
+    // no site header/footer, no narrow content column.
+    immersive = false
 } = Astro.props;
 
 // Structured data for search engines
@@ -98,6 +101,12 @@ const structuredData = {
             href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
             rel="stylesheet"
         />
+        {immersive && (
+            <link
+                href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&family=Space+Mono:wght@400;700&display=swap"
+                rel="stylesheet"
+            />
+        )}
 
         <!-- Dark Mode Memory Engine -->
         <script is:inline>
@@ -148,12 +157,14 @@ const structuredData = {
         </div>
 
         <!-- Header -->
-        <Header />
+        {!immersive && <Header />}
 
         <!-- Page content -->
         <main
             id="main-content"
-            class="flex-grow max-w-4xl mx-auto w-full px-6 py-12"
+            class={immersive
+                ? "flex-grow w-full"
+                : "flex-grow max-w-4xl mx-auto w-full px-6 py-12"}
         >
             <slot />
         </main>
@@ -196,9 +207,9 @@ const structuredData = {
             });
         </script>
 
-        <Footer />
+        {!immersive && <Footer />}
 
         <!-- Global Scroll Navigation Widget -->
-        <ScrollNav />
+        {!immersive && <ScrollNav />}
     </body>
 </html>

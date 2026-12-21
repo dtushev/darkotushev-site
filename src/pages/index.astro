@@ -2,242 +2,1035 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-// Fetch the latest field notes for the grid
+// ---------------------------------------------------------------------------
+// The digital front porch, rebuilt as a full immersive homepage (Dec 2026).
+// Everything below is wired to the real content collections: articles,
+// guides and library entries stay exactly where they were, routes and SEO
+// are unchanged, and the concierge search still searches all of it.
+// ---------------------------------------------------------------------------
+
 const allArticles = await getCollection('articles');
 const latestArticles = allArticles
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 4);
+  .slice(0, 6);
 
-// Build the Search Index (Articles + Library Frameworks)
-const searchIndex = allArticles.map(article => ({
+const allGuides = await getCollection('guides');
+const featuredGuides = allGuides.slice(0, 6);
+
+// Friendly shelf labels for the article filter. Anything unmapped falls
+// back to "People first", which is honestly where most of the writing lives.
+const shelfBySlug: Record<string, { id: string; label: string }> = {
+  'ai-can-help-us-build-faster-can-it-help-us-think-better': { id: 'building', label: 'Building' },
+  'we-optimize-for-every-metric-except-the-one-that-actually-matters': { id: 'people', label: 'People first' },
+  'the-age-of-context-compression': { id: 'commerce', label: 'Commerce' },
+  'a-love-letter-to-the-ai-skeptics-why-there-s-reason-for-optimism': { id: 'optimism', label: 'Optimism' },
+  'i-asked-real-humans-about-ai-shopping-they-asked-me-if-i-was-okay': { id: 'commerce', label: 'Commerce' },
+  'empathy-is-the-strategy-thriving-in-the-age-of-ai': { id: 'people', label: 'People first' },
+  'the-most-important-thing-2026-reminded-me-about-technology': { id: 'optimism', label: 'Optimism' },
+  'let-s-not-just-build-what-s-possible-let-s-build-what-s-humane': { id: 'people', label: 'People first' },
+  'what-if-95-of-ai-pilots-aren-t-failures-but-the-road-to-progress': { id: 'building', label: 'Building' },
+};
+const shelfFor = (id: string) =>
+  shelfBySlug[id.replace(/\/index$/, '')] ?? { id: 'people', label: 'People first' };
+
+// Concierge search index: articles + guides + library + contact.
+const searchIndex = [
+  ...allArticles.map((article) => ({
     title: article.data.title,
     description: article.data.description,
     url: `/articles/${article.id}`,
-    category: 'Field Note'
-}));
-
-// Manually adding your core library frameworks to the search index
-searchIndex.push(
-    {
-        title: "The Innovator's Dilemma",
-        description: "Understanding sustaining versus disruptive innovation in Enterprise AI.",
-        url: "/library",
-        category: "Library / Mental Model"
-    },
-    {
-        title: "Good Strategy Bad Strategy",
-        description: "How to diagnose challenges and focus overwhelming leverage.",
-        url: "/library",
-        category: "Library / Executive Leadership"
-    },
-    {
-        title: "Contact & Advisory",
-        description: "Get in touch for enterprise AI strategy and consulting.",
-        url: "/contact",
-        category: "Contact"
-    }
-);
+    category: 'Field Note',
+  })),
+  ...allGuides.map((guide) => ({
+    title: guide.data.title,
+    description: guide.data.description,
+    url: `/guides/${guide.id}`,
+    category: 'Guide',
+  })),
+  {
+    title: "The Innovator's Dilemma",
+    description: 'Understanding sustaining versus disruptive innovation in Enterprise AI.',
+    url: '/library',
+    category: 'Library / Mental Model',
+  },
+  {
+    title: 'Good Strategy Bad Strategy',
+    description: 'How to diagnose challenges and focus overwhelming leverage.',
+    url: '/library',
+    category: 'Library / Executive Leadership',
+  },
+  {
+    title: 'Contact & Advisory',
+    description: 'Get in touch for enterprise AI strategy and consulting.',
+    url: '/contact',
+    category: 'Contact',
+  },
+  {
+    title: 'Polaris Shift',
+    description: "Don't just follow the North Star. Know when to move it.",
+    url: 'https://polarisshift.com',
+    category: 'Framework',
+  },
+];
 ---
 
-<Layout title="Darko Tushev | AI Strategy & Product Leader" description="AI strategy and product leader at Gap Inc. focused on the customer journey, Agentic Commerce, Agentic AI, retail innovation, and digital transformation">
-    
-    <section class="py-12 md:py-16">
-        <img 
-            src="/beach-photo.jpg" 
-            alt="Me and my dogs having a blast on the beach" 
-            class="w-full aspect-[4/3] sm:aspect-video md:aspect-[3/1] object-cover rounded-3xl border border-gray-300 dark:border-gray-700 mb-10 shadow-sm bg-gray-200 dark:bg-gray-800"
+<Layout
+  title="Darko Tushev | AI Strategy & Product Leader"
+  description="AI strategy and product leader at Gap Inc. focused on the customer journey, Agentic Commerce, Agentic AI, retail innovation, and digital transformation"
+  immersive={true}
+>
+<div class="porch" id="porch">
+
+  <!-- ======================= NAV ======================= -->
+  <nav class="pnav" aria-label="Homepage">
+    <a class="plogo" href="/" aria-label="Darko Tushev, home">darko<i>.</i>tushev</a>
+    <div class="pnav-links">
+      <a href="#porch-rules">Porch</a>
+      <a href="#nemo">Nemo</a>
+      <a href="#writing">Writing</a>
+      <a href="#journey">Journey</a>
+      <a href="/about">About</a>
+      <button id="sky-toggle" type="button" aria-pressed="false">☾&nbsp; Night sky</button>
+    </div>
+  </nav>
+
+  <!-- ======================= HERO ======================= -->
+  <header class="hero" id="hero">
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <span class="hello" id="hello-pill">Hello, I am Darko · New Jersey, by way of Macedonia</span>
+        <h1>
+          AI, with<br />
+          <span class="it">the human</span><br />
+          still <span id="rotator">at the center</span>
+        </h1>
+        <p class="lede">
+          I am a glass-half-full AI strategy and product leader. By day I work on
+          consumer AI and the future of the customer journey at Gap Inc. By night
+          I build small tools, write down what I am learning, and run on the
+          beach with Nemo.
+        </p>
+        <div class="ctas">
+          <a class="btn solid" href="#writing">Read the latest ↓</a>
+          <a class="btn ghost" href="#nemo">Play fetch with Nemo</a>
+        </div>
+        <p class="hero-note">No pitches. No jargon. Just a front porch on the internet.</p>
+      </div>
+      <figure class="photo" id="hero-photo">
+        <img
+          src="/beach-photo.jpg"
+          alt="Darko and his dogs having a blast on the beach"
+          fetchpriority="high"
         />
+        <figcaption class="sticker">
+          <small>CHIEF MORALE OFFICER, ON DUTY</small>
+          Nemo has reviewed<br />this homepage. Approved.
+        </figcaption>
+      </figure>
+    </div>
+    <p class="hero-hint" aria-hidden="true">Move your cursor, the tide follows · click the sun three times</p>
+    <a class="scroll-cue" href="#concierge" aria-label="Scroll down">↓</a>
+  </header>
 
-        <div class="max-w-3xl">
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#18181B] dark:text-[#F4F4F5] leading-tight mb-6">
-                <span id="dynamic-greeting">Hello!</span> I am Darko. 👋
-            </h1>
-            <p class="text-xl md:text-2xl text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-6 font-medium">
-                I’m a <span class="relative inline-block before:absolute before:-inset-1 before:block before:-skew-y-3 before:bg-yellow-200 dark:before:bg-blue-900/40"><span class="relative text-[#18181B] dark:text-[#F4F4F5] font-semibold">glass-half-full AI strategy and product leader</span></span> focused on reimagining the customer journey without losing the human at the center. By day, I lead consumer AI strategy and product at Gap Inc., working across Agentic Commerce, Agentic Experiences, and emerging technologies. By night, I build tools for my family, write about what I’m learning, and run on the beach with my dog, Nemo.
-            </p>
-            <p class="text-lg text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
-                This little corner of the internet is my personal digital front porch. No consulting pitches, no jargon. It is just a place where I share what I am learning, the side projects I am building, and the ways I think AI can make our lives a little bit easier (and a lot more fun).
-            </p>
+  <!-- ======================= MARQUEE ======================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>People first ✦ Glass half full ✦ Agentic commerce ✦ Tech for good ✦ Beach runs with Nemo ✦ Optimism is a discipline ✦ Know when to move the star ✦&nbsp;</span>
+      <span>People first ✦ Glass half full ✦ Agentic commerce ✦ Tech for good ✦ Beach runs with Nemo ✦ Optimism is a discipline ✦ Know when to move the star ✦&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ======================= CONCIERGE SEARCH ======================= -->
+  <section class="wrap reveal" id="concierge">
+    <span class="k">Ask the porch</span>
+    <h2>Looking for <em>something?</em></h2>
+    <p class="sub">Search every field note, guide and library framework on the site. The concierge is friendly and fast.</p>
+    <div class="search-shell">
+      <div class="search-bar">
+        <span aria-hidden="true">💡</span>
+        <input
+          type="search"
+          id="global-search-input"
+          autocomplete="off"
+          placeholder="Try “agentic”, “empathy”, “journey”…"
+          aria-label="Search articles, guides, library and contact"
+        />
+      </div>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+    <div class="adventures">
+      <a href="#writing"><b>I have 3 minutes</b><span>One good read, human-sized →</span></a>
+      <a href="#guides"><b>I want a tool</b><span>Free guides and workflows →</span></a>
+      <a href="#nemo"><b>I need a smile</b><span>Nemo is warmed up →</span></a>
+      <a href="https://polarisshift.com" target="_blank" rel="noopener"><b>I run a team</b><span>Polaris Shift framework ↗</span></a>
+    </div>
+  </section>
+
+  <!-- ======================= THREE PANELS ======================= -->
+  <section class="wrap reveal" id="porch-rules">
+    <span class="k">Pull up a chair</span>
+    <h2>Three things<br />you will find <em>here.</em></h2>
+    <p class="sub">Tap a panel. This is the whole editorial policy, honestly.</p>
+    <div class="panels">
+      <button class="panel active" type="button" aria-expanded="true">
+        <span class="panel-big" aria-hidden="true">a</span>
+        <span class="panel-num">01 / BUILD</span>
+        <span class="panel-title">Tech<br />for Good</span>
+        <span class="panel-body">AI should not be intimidating. I focus on the pragmatic, helpful side of technology, the kind that actually makes a difference in day-to-day routines.</span>
+      </button>
+      <button class="panel" type="button" aria-expanded="false">
+        <span class="panel-big" aria-hidden="true">b</span>
+        <span class="panel-num">02 / THINK</span>
+        <span class="panel-title">Strategic<br />Guidance</span>
+        <span class="panel-body">Everyday tools, workflows and books that help me make sense of new technology. Nobody has it all figured out yet, so I share my notes as I go and we navigate it together.</span>
+      </button>
+      <button class="panel" type="button" aria-expanded="false">
+        <span class="panel-big" aria-hidden="true">c</span>
+        <span class="panel-num">03 / LIVE</span>
+        <span class="panel-title">Life<br />Offline</span>
+        <span class="panel-body">I love the digital world, but my favorite place is offline. If I am not at my desk, I am probably out running on the beach with my dogs.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================= GLASS + NOW ======================= -->
+  <section class="wrap reveal tight-top">
+    <div class="split">
+      <div class="box">
+        <span class="k">The house philosophy, interactive</span>
+        <h2 class="box-h">How full is the glass?</h2>
+        <div class="glass-row">
+          <div class="glass" aria-hidden="true">
+            <div id="glass-water"></div>
+            <div id="glass-bubbles"></div>
+          </div>
+          <div class="glass-side">
+            <input id="glass-range" type="range" min="5" max="100" value="50" aria-label="Fill the glass" />
+            <p id="glass-msg" aria-live="polite">Half full. Exactly where the interesting work starts.</p>
+          </div>
         </div>
-    </section>
+      </div>
+      <div class="box">
+        <span class="k">Now · on the porch in New Jersey</span>
+        <div class="clock" id="nj-clock">--:--</div>
+        <ul class="now-list">
+          <li><b>→</b><span>Thinking hard about agentic commerce, and what brands owe people when shopping gets delegated.</span></li>
+          <li><b>→</b><span>Building small experiments in public, including <a href="https://polarisshift.com" target="_blank" rel="noopener"><b>Polaris Shift</b></a>.</span></li>
+          <li><b>→</b><span>Writing the notes down before the next wave of models rewrites them.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- STRATEGIC CONCIERGE SEARCH UI -->
-     
-    <section class="py-8 border-t border-gray-200 dark:border-gray-800 z-40 relative">
-        <div class="relative max-w-3xl mx-auto group">
-            <!-- Ambient Glow Effect -->
-            <div class="absolute inset-0 bg-blue-500/20 dark:bg-blue-400/20 blur-xl rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-            
-            <!-- The Search Bar -->
-            <div class="relative flex items-center bg-white dark:bg-[#18181B] border border-gray-200 dark:border-gray-700 rounded-2xl p-2 shadow-sm focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-transparent transition-all z-10">
-                <span class="pl-4 pr-2 text-xl">💡</span>
-                <input 
-                    type="text" 
-                    id="global-search-input"
-                    autocomplete="off"
-                    placeholder="Search articles, frameworks, library, or contact info..." 
-                    class="w-full bg-transparent text-[#18181B] dark:text-[#F4F4F5] placeholder-gray-400 dark:placeholder-gray-500 py-3 px-2 outline-none text-lg"
-                />
-                <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-xl transition-colors">
-                    Search
-                </button>
-            </div>
+  <!-- ======================= NEMO FETCH ======================= -->
+  <section class="wrap reveal tight-top" id="nemo">
+    <span class="k">Chief morale officer</span>
+    <h2>Nemo has been<br />waiting <em>for you.</em></h2>
+    <p class="sub">
+      Click or tap anywhere on the beach to throw the ball. He takes this job
+      very seriously. Five fetches earns a badge, ten unlocks legend status.
+    </p>
+    <div class="game" id="game" role="application" aria-label="Play fetch with Nemo. Activate the throw button or tap the beach.">
+      <div class="game-hud">
+        <span class="pill" id="fetch-score" aria-live="polite">Fetches: 0</span>
+        <span class="pill" id="fetch-badge">Badge: Warming up</span>
+        <span class="pill" id="fetch-mood">Nemo is ready</span>
+      </div>
+      <svg id="dog" viewBox="0 0 140 95" aria-hidden="true">
+        <path d="M18 38 Q4 22 14 10 Q26 18 28 34" fill="#8a5a33"></path>
+        <ellipse cx="66" cy="48" rx="42" ry="24" fill="#c98a52"></ellipse>
+        <ellipse cx="66" cy="56" rx="34" ry="16" fill="#e8bd8d"></ellipse>
+        <circle cx="108" cy="34" r="22" fill="#c98a52"></circle>
+        <path d="M96 16 Q86 38 98 48 Q110 40 106 14Z" fill="#6f4322"></path>
+        <ellipse cx="126" cy="42" rx="13" ry="9" fill="#e8bd8d"></ellipse>
+        <circle cx="136" cy="39" r="4.5" fill="#241610"></circle>
+        <circle cx="112" cy="30" r="3.6" fill="#241610"></circle>
+        <circle cx="113.5" cy="28.5" r="1.2" fill="#fff"></circle>
+        <path d="M122 50 q6 8 14 3 l-2 9 q-9 2-13-5Z" fill="#ff8a7a"></path>
+        <g stroke="#a96f3d" stroke-width="9" stroke-linecap="round">
+          <path d="M38 66 L32 90"></path><path d="M54 68 L58 90"></path>
+          <path d="M84 68 L80 90"></path><path d="M98 64 L104 88"></path>
+        </g>
+        <path d="M92 24 q10-6 18 0 l-3 8 q-8-5-15 0Z" fill="#0d7377"></path>
+      </svg>
+      <div id="ball" aria-hidden="true"></div>
+      <div id="speech" aria-hidden="true"></div>
+      <button class="throw-btn" id="throw-btn" type="button">Throw the ball 🎾</button>
+    </div>
+  </section>
 
-            <!-- The Search Results Dropdown -->
-            <div id="search-results" class="absolute top-full left-0 w-full mt-2 bg-white dark:bg-[#18181B] border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl opacity-0 invisible transition-all duration-200 z-50 max-h-96 overflow-y-auto">
-                <!-- Results inject here via JS -->
-            </div>
-        </div>
-    </section>
+  <!-- ======================= WRITING ======================= -->
+  <section class="wrap reveal tight-top" id="writing">
+    <span class="k">From the notebook</span>
+    <h2>Latest <em>writing</em></h2>
+    <div class="chips" id="article-chips" role="group" aria-label="Filter articles">
+      <button class="chip on" type="button" data-filter="all">Everything</button>
+      <button class="chip" type="button" data-filter="building">Building</button>
+      <button class="chip" type="button" data-filter="people">People first</button>
+      <button class="chip" type="button" data-filter="commerce">Commerce</button>
+      <button class="chip" type="button" data-filter="optimism">Optimism</button>
+    </div>
+    <div class="arts">
+      {latestArticles.map((article) => {
+        const shelf = shelfFor(article.id);
+        return (
+          <a class="art" data-shelf={shelf.id} href={`/articles/${article.id}`}>
+            <span class="art-arrow" aria-hidden="true">↗</span>
+            <span class="art-tag">{shelf.label}</span>
+            <h3>{article.data.title}</h3>
+            <p>{article.data.description}</p>
+            <span class="art-date">
+              {article.data.publishDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </span>
+          </a>
+        );
+      })}
+    </div>
+    <p class="more-row"><a class="btn solid" href="/articles">All field notes →</a></p>
+  </section>
 
-    <section class="py-16 border-t border-gray-200 dark:border-gray-800">
-        <h2 class="text-sm font-bold text-[#2C7A7B] dark:text-[#4FD1C5] uppercase tracking-widest mb-6">
-            What to Expect Here
-        </h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-[#09090B] shadow-sm hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900 transition-all">
-                <div class="text-3xl mb-4">🚀</div>
-                <h4 class="text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2">Tech for Good</h4>
-                <p class="text-[#52525B] dark:text-[#A1A1AA] text-sm leading-relaxed">I believe AI shouldn't be intimidating. I focus on the pragmatic, helpful side of technology that actually makes a difference in our day-to-day routines.</p>
-            </div>
-            
-            <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-[#09090B] shadow-sm hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900 transition-all">
-                <div class="text-3xl mb-4">🧭</div>
-                <h4 class="text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2">Strategic Guidance</h4>
-                <p class="text-[#52525B] dark:text-[#A1A1AA] text-sm leading-relaxed">
-I share the everyday tools, workflows, and books that help me make sense of new technology. Since no one has it all figured out yet, I am just sharing my notes as I go so we can navigate it together.                </p>
-            </div>
-            
-            <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-[#09090B] shadow-sm hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900 transition-all">
-                <div class="text-3xl mb-4">🐕</div>
-                <h4 class="text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2">Life Offline</h4>
-                <p class="text-[#52525B] dark:text-[#A1A1AA] text-sm leading-relaxed">I love the digital world, but my favorite place is offline. If I am not at my desk, I am probably out running on the beach with my two dogs.</p>
-            </div>
-        </div>
-    </section>
+  <!-- ======================= JOURNEY ======================= -->
+  <section class="wrap reveal tight-top" id="journey">
+    <span class="k">Scrub the story</span>
+    <h2>Veles to the shore<br />to <em>the future.</em></h2>
+    <div class="track">
+      <div class="track-top">
+        <span id="journey-icon" aria-hidden="true">☀</span>
+        <button class="play-btn" id="journey-play" type="button">▶ Play the journey</button>
+      </div>
+      <div id="chapter-k">CHAPTER 01 · ORIGINS</div>
+      <h3 id="chapter-title">Veles, Macedonia</h3>
+      <p id="chapter-body">Where the story starts. A small city, a big family table, and a habit that never left: people first, everything else is a tool.</p>
+      <input id="journey-range" type="range" min="0" max="300" value="0" step="1" aria-label="Scrub through Darko's journey" />
+      <div class="stops" aria-hidden="true"><span>VELES</span><span>NEW JERSEY</span><span>PRODUCT</span><span>AI, NOW</span></div>
+    </div>
+  </section>
 
-    <section class="py-16 border-t border-gray-200 dark:border-gray-800">
-        <div class="flex items-center justify-between mb-6">
-            <h2 class="text-sm font-bold text-[#2C7A7B] dark:text-[#4FD1C5] uppercase tracking-widest">
-                Recent Field Notes
-            </h2>
-            <a href="/articles" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline transition-all">
-                View all &rarr;
-            </a>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {latestArticles.map((article) => (
-                <article class="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl hover:border-gray-300 dark:hover:border-gray-700 transition-colors bg-white dark:bg-[#09090B] shadow-sm">
-                    <a href={`/articles/${article.id}`} class="block group">
-                        <h3 class="text-xl font-semibold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-3">
-                            {article.data.title}
-                        </h3>
-                        <p class="text-[#52525B] dark:text-[#A1A1AA] text-sm leading-relaxed mb-6 line-clamp-2">
-                            {article.data.description}
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
-                                {article.data.publishDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                            </span>
-                        </div>
-                    </a>
-                </article>
-            ))}
-        </div>
-    </section>
+  <!-- ======================= GUIDES ======================= -->
+  <section class="wrap reveal tight-top" id="guides">
+    <span class="k">Open source, take what helps</span>
+    <h2>Guides &amp; <em>workflows</em></h2>
+    <p class="sub">Favorite open-source workflows, playbooks and side projects, shared free for anyone tinkering with the same problems.</p>
+    <div class="guides">
+      {featuredGuides.map((guide) => (
+        <a class="guide" href={`/guides/${guide.id}`}>
+          <span class="k">Guide</span>
+          <h3>{guide.data.title}</h3>
+          <p>{guide.data.description}</p>
+          <b>Read the guide →</b>
+        </a>
+      ))}
+    </div>
+    <div class="guides-foot">
+      <div>
+        <span class="k">Experiments</span>
+        <h3>Small tools, real life</h3>
+        <p>Side projects built for family and everyday life first. If it does not help a real person on a Tuesday, it is not done.</p>
+      </div>
+      <div>
+        <span class="k">Library</span>
+        <h3>Books that stuck</h3>
+        <p>The reading behind the thinking, and the notes that survived contact with actual work.</p>
+        <a href="/library"><b>Browse the library →</b></a>
+      </div>
+    </div>
+  </section>
 
-    <section class="py-16 border-t border-gray-200 dark:border-gray-800 mb-10">
-        <div class="bg-gray-50 dark:bg-gray-800/50 rounded-3xl p-8 md:p-12 text-center border border-gray-200 dark:border-gray-700">
-            <h2 class="text-3xl font-bold tracking-tight text-[#18181B] dark:text-[#F4F4F5] mb-4">
-                Open-Source Workflows & Guides
-            </h2>
-            <p class="text-lg text-[#52525B] dark:text-[#A1A1AA] max-w-2xl mx-auto mb-8">
-                I am always tinkering with new systems to make life a little easier. Here is where I share my favorite open-source workflows, white papers, and side projects for you to use, completely free.
-            </p>
-            <a href="/guides" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-full transition-colors">
-                Explore the Guides
-            </a>
-        </div>
-    </section>
+  <!-- ======================= POLARIS FINALE ======================= -->
+  <section class="wrap reveal tight-top">
+    <div class="polaris" id="polaris-card">
+      <span class="k polaris-k">When the porch lights go out</span>
+      <h2>Don’t just follow<br />the North Star.<br /><em>Know when to move it.</em></h2>
+      <p>Polaris Shift is the other half of my brain: a framework for leaders deciding whether to stay the course, adjust, or shift the star entirely.</p>
+      <div class="ctas">
+        <a class="btn polaris-btn" href="https://polarisshift.com" target="_blank" rel="noopener">Enter Polaris Shift ↗</a>
+        <button class="btn ghost-light" id="night-btn" type="button">Turn this page to night</button>
+      </div>
+    </div>
+  </section>
 
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="pfooter">
+    <div>
+      <b>Darko Tushev</b><br />
+      AI strategy, product, beach runs.<br />
+      <span class="psst">PSST: TYPE “NEMO” ANYWHERE</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/articles">Articles</a> · <a href="/guides">Guides</a> ·
+      <a href="/library">Library</a> · <a href="/about">About</a> ·
+      <a href="/contact">Contact</a><br />
+      <a href="https://linkedin.com/in/darkotushev" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://www.instagram.com/darko.tushev/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://polarisshift.com" target="_blank" rel="noopener">Polaris Shift ↗</a> ·
+      <a href="/rss.xml">RSS</a>
+      <p class="signoff">© 2026 Darko Tushev. Built with optimism.</p>
+    </nav>
+  </footer>
+
+  <div id="porch-toast" role="status" aria-live="polite"></div>
+</div>
 </Layout>
 
-<!-- We pass the server-side search index securely to the client script -->
+<style is:global>
+  /* ============ The Porch: full immersive homepage ============ */
+  .porch{
+    --bg:#fbf3e4; --ink:#173a3a; --mut:#5c6f6a; --teal:#0d7377; --deep:#083f46;
+    --coral:#e65335; --sun:#ffb340; --card:#fffaf0; --line:rgba(23,58,58,.14);
+    background:var(--bg); color:var(--ink);
+    font-family:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;
+    transition:background .8s ease,color .8s ease; overflow-x:clip;
+  }
+  .porch.night{
+    --bg:#07151f; --ink:#eef6f2; --mut:#9fb8b2; --card:#0d2430;
+    --line:rgba(255,255,255,.14); --teal:#39c2b8;
+  }
+  .porch *{box-sizing:border-box}
+  .porch a{color:inherit}
+  .porch button{font:inherit;cursor:pointer}
+  .porch :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+
+  /* Nav */
+  .porch .pnav{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,4vw,44px)}
+  .porch .plogo{font-weight:800;letter-spacing:-.03em;text-decoration:none;background:var(--card);border:1px solid var(--line);padding:9px 15px;border-radius:999px;box-shadow:0 8px 24px rgba(23,58,58,.12)}
+  .porch .plogo i{color:var(--coral);font-style:normal}
+  .porch .pnav-links{display:flex;gap:8px;align-items:center}
+  .porch .pnav-links a{font-size:14px;font-weight:700;text-decoration:none;padding:10px 13px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-radius:999px;color:#173a3a}
+  .porch.night .pnav-links a{background:rgba(255,255,255,.12);color:#eef6f2}
+  .porch .pnav-links a:hover{background:#fff}
+  .porch.night .pnav-links a:hover{background:rgba(255,255,255,.22)}
+  @media(max-width:760px){.porch .pnav-links a{display:none}}
+  .porch #sky-toggle{border:0;background:var(--deep);color:#fff;padding:11px 16px;border-radius:999px;font-weight:700;min-height:42px;box-shadow:0 8px 24px rgba(8,63,70,.3)}
+  .porch.night #sky-toggle{background:var(--sun);color:#173a3a}
+
+  /* Hero */
+  .porch .hero{position:relative;min-height:100svh;overflow:hidden;
+    background:linear-gradient(#ffd9a0 0%,#ffb98a 34%,#ff8f6b 52%,#2a9d9b 53%,#0d7377 100%);
+    transition:background .8s ease}
+  .porch.night .hero{background:linear-gradient(#030914,#0a1e35 50%,#0a3542 53%,#06222e)}
+  .porch #sea{position:absolute;inset:0;width:100%;height:100%}
+  .porch .hero-in{position:relative;z-index:3;max-width:1240px;margin:auto;
+    padding:118px clamp(18px,5vw,56px) 240px;display:grid;
+    grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;pointer-events:none}
+  .porch .hero-in a,.porch .hero-in button{pointer-events:auto}
+  @media(max-width:880px){.porch .hero-in{grid-template-columns:1fr;padding-top:100px;padding-bottom:200px;gap:30px}}
+  .porch .hello{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(255,255,255,.85);display:inline-block;padding:7px 12px;border-radius:999px;color:#173a3a}
+  .porch.night .hello{background:rgba(255,255,255,.14);color:#d9f3ee}
+  .porch h1{font-size:clamp(52px,8.2vw,116px);line-height:.87;letter-spacing:-.055em;margin:20px 0 16px;color:#123636;font-weight:800}
+  .porch.night h1{color:#f2f7f2}
+  .porch h1 .it{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:600;color:#fff;text-shadow:0 2px 30px rgba(216,95,58,.45)}
+  .porch #rotator{display:inline-block;color:#083f46;background:#fff;padding:0 .14em;border-radius:.18em;
+    transform:rotate(-1.5deg);transition:opacity .3s ease,transform .3s ease;font-size:.82em;white-space:nowrap}
+  .porch .lede{font-size:clamp(17px,2vw,20px);line-height:1.55;max-width:560px;color:#1d4341;font-weight:500;margin:0}
+  .porch.night .lede{color:#c6ddd7}
+  .porch .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .porch .btn{display:inline-flex;align-items:center;border:0;text-decoration:none;font-weight:800;
+    padding:15px 22px;border-radius:999px;min-height:50px;transition:transform .2s ease,box-shadow .2s ease}
+  .porch .btn:hover{transform:translateY(-2px)}
+  .porch .btn.solid{background:#173a3a;color:#fff;box-shadow:0 14px 30px rgba(23,58,58,.3)}
+  .porch .btn.ghost{background:#fff;color:#173a3a;box-shadow:0 14px 30px rgba(23,58,58,.18)}
+  .porch .hero-note{margin:18px 0 0;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#134e4a}
+  .porch.night .hero-note{color:#9fc4bc}
+  .porch .photo{position:relative;transform:rotate(2.5deg);margin:0;transition:transform .35s ease}
+  .porch .photo img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:220px 220px 24px 24px;
+    border:8px solid #fffaf0;box-shadow:0 34px 80px rgba(122,52,31,.4);display:block;background:#f2c98a}
+  @media(max-width:880px){.porch .photo img{aspect-ratio:16/10;border-radius:28px}}
+  .porch .sticker{position:absolute;left:-12px;bottom:30px;background:var(--sun);color:#173a3a;font-weight:800;
+    padding:12px 16px;border-radius:16px;transform:rotate(-5deg);box-shadow:0 12px 30px rgba(0,0,0,.25);
+    font-size:14px;line-height:1.3}
+  .porch .sticker small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.1em}
+  .porch .hero-hint{position:absolute;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);margin:0;
+    color:#d8f3ee;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  @media(max-width:640px){.porch .hero-hint{display:none}}
+  .porch .scroll-cue{position:absolute;z-index:4;right:clamp(16px,4vw,44px);bottom:18px;width:48px;height:48px;
+    border-radius:50%;background:rgba(255,255,255,.9);color:#173a3a;display:grid;place-items:center;
+    text-decoration:none;font-weight:800;animation:porch-bob 2s ease-in-out infinite}
+  @keyframes porch-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  /* Marquee */
+  .porch .marquee{background:#173a3a;color:#ffe9c4;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02)}
+  .porch.night .marquee{background:#0d2430}
+  .porch .marquee-track{display:flex;width:max-content;animation:porch-scroll 30s linear infinite;
+    font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  @keyframes porch-scroll{to{transform:translateX(-50%)}}
+
+  /* Sections */
+  .porch .wrap{max-width:1240px;margin:auto;padding:clamp(64px,9vw,112px) clamp(18px,5vw,56px)}
+  .porch .tight-top{padding-top:0}
+  .porch .k{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);font-weight:700}
+  .porch h2{font-size:clamp(38px,6vw,74px);line-height:.95;letter-spacing:-.045em;margin:12px 0 16px;font-weight:800}
+  .porch h2 em{font-family:Newsreader,Georgia,serif;font-weight:600}
+  .porch .sub{color:var(--mut);font-size:18px;line-height:1.55;max-width:660px;margin:0}
+  .porch .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .porch .reveal.on{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .porch .reveal{opacity:1;transform:none;transition:none}
+    .porch .marquee-track,.porch .scroll-cue{animation:none}
+    .porch #rotator{transition:none}
+  }
+
+  /* Search */
+  .porch .search-shell{position:relative;max-width:760px;margin-top:34px}
+  .porch .search-bar{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);
+    border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 18px 44px rgba(23,58,58,.13)}
+  .porch .search-bar:focus-within{border-color:var(--teal)}
+  .porch .search-bar input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+    font:inherit;font-size:17px;padding:12px 4px;outline:none}
+  .porch .search-bar input::placeholder{color:var(--mut)}
+  .porch .search-results{position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:40;background:var(--card);
+    border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 60px rgba(23,58,58,.25);
+    overflow:hidden;max-height:420px;overflow-y:auto;display:none}
+  .porch .search-results.open{display:block}
+  .porch .search-results a{display:block;padding:16px 22px;text-decoration:none;border-bottom:1px solid var(--line)}
+  .porch .search-results a:last-child{border-bottom:0}
+  .porch .search-results a:hover{background:rgba(13,115,119,.08)}
+  .porch .sr-cat{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .porch .sr-title{font-weight:800;font-size:17px;margin:3px 0}
+  .porch .sr-desc{color:var(--mut);font-size:14px;line-height:1.45}
+  .porch .sr-empty{padding:22px;color:var(--mut)}
+  .porch .adventures{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  @media(max-width:880px){.porch .adventures{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.porch .adventures{grid-template-columns:1fr}}
+  .porch .adventures a{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;
+    text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+  .porch .adventures a:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 20px 40px rgba(23,58,58,.16)}
+  .porch .adventures b{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:5px}
+  .porch .adventures span{color:var(--mut);font-size:14px;line-height:1.45}
+
+  /* Panels */
+  .porch .panels{display:flex;gap:12px;margin-top:38px;min-height:400px}
+  .porch .panel{flex:1;border-radius:28px;padding:28px;color:#fff;transition:flex .6s cubic-bezier(.2,.8,.2,1);
+    overflow:hidden;position:relative;border:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-end}
+  .porch .panel.active{flex:2.7}
+  .porch .panel:nth-child(1){background:linear-gradient(160deg,#0d7377,#083f46)}
+  .porch .panel:nth-child(2){background:linear-gradient(160deg,#e85d3d,#b93c20)}
+  .porch .panel:nth-child(3){background:linear-gradient(160deg,#d98f18,#9c5f0a)}
+  .porch .panel-num{font-family:"Space Mono",monospace;font-size:12px;opacity:.85}
+  .porch .panel-title{display:block;font-size:clamp(27px,3.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:.95;margin:10px 0}
+  .porch .panel-body{display:block;line-height:1.55;max-width:440px;opacity:0;max-height:0;transition:.5s ease;font-size:16px}
+  .porch .panel.active .panel-body{opacity:.97;max-height:220px}
+  .porch .panel-big{position:absolute;top:6px;right:22px;font-size:88px;opacity:.22;font-family:Newsreader,Georgia,serif;font-style:italic}
+  @media(max-width:720px){.porch .panels{flex-direction:column;min-height:0}.porch .panel{min-height:150px}.porch .panel.active{min-height:280px}}
+
+  /* Glass + Now */
+  .porch .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:840px){.porch .split{grid-template-columns:1fr}}
+  .porch .box{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:32px}
+  .porch .box-h{font-size:40px}
+  .porch .glass-row{display:flex;gap:28px;align-items:center;margin-top:22px}
+  .porch .glass{width:108px;height:160px;border:4px solid var(--ink);border-top-width:2px;
+    border-radius:8px 8px 28px 28px;position:relative;overflow:hidden;flex:none;background:rgba(255,255,255,.35)}
+  .porch #glass-water{position:absolute;left:0;right:0;bottom:0;height:50%;
+    background:linear-gradient(#46c8c0,#0d7377);transition:height .25s ease}
+  .porch .bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.75);animation:porch-rise 2.6s ease-in infinite}
+  @keyframes porch-rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-120px);opacity:0}}
+  .porch .glass-side{flex:1;min-width:0}
+  .porch input[type=range]{width:100%;accent-color:#ff6b4a;height:44px;cursor:pointer}
+  .porch #glass-msg{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:23px;line-height:1.3;margin:8px 0 0}
+  .porch .clock{font-size:clamp(48px,6vw,74px);font-weight:800;letter-spacing:-.05em;line-height:1.05;margin-top:10px}
+  .porch .now-list{list-style:none;padding:0;margin:14px 0 0}
+  .porch .now-list li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:12px;line-height:1.5}
+  .porch .now-list b{color:var(--coral)}
+
+  /* Nemo game */
+  .porch .game{background:linear-gradient(#ffe3b3 0 56%,#f2c98a 56% 73%,#2a9d9b 73%);
+    border-radius:34px;overflow:hidden;position:relative;height:440px;cursor:crosshair;
+    user-select:none;touch-action:manipulation;margin-top:32px;box-shadow:0 30px 70px rgba(122,52,31,.22)}
+  .porch.night .game{background:linear-gradient(#0a1e35 0 56%,#27404a 56% 73%,#0a3542 73%)}
+  .porch .game-hud{position:absolute;z-index:5;top:18px;left:20px;right:20px;display:flex;gap:9px;flex-wrap:wrap;pointer-events:none}
+  .porch .pill{background:#fffdf4;color:#173a3a;border-radius:999px;padding:9px 15px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(23,58,58,.15)}
+  .porch #dog{position:absolute;width:128px;bottom:58px;left:40px;z-index:3;filter:drop-shadow(0 10px 8px rgba(122,74,31,.3));pointer-events:none}
+  .porch #ball{position:absolute;width:27px;height:27px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffd166,#ff6b4a 65%);z-index:4;display:none;
+    box-shadow:0 6px 12px rgba(0,0,0,.25);pointer-events:none}
+  .porch #speech{position:absolute;z-index:6;background:#fff;color:#173a3a;font-weight:800;padding:10px 14px;
+    border-radius:15px;font-size:14px;display:none;box-shadow:0 10px 24px rgba(0,0,0,.18);pointer-events:none;max-width:250px}
+  .porch .throw-btn{position:absolute;z-index:6;right:18px;bottom:18px;border:0;background:#173a3a;color:#fff;
+    font-weight:800;padding:14px 20px;border-radius:999px;min-height:50px;box-shadow:0 14px 30px rgba(23,58,58,.35)}
+  .porch .throw-btn:hover{transform:translateY(-2px)}
+
+  /* Writing */
+  .porch .chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
+  .porch .chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 17px;
+    border-radius:999px;font-weight:700;min-height:44px;transition:.2s ease}
+  .porch .chip.on{background:var(--ink);color:var(--bg)}
+  .porch .arts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;perspective:1200px}
+  @media(max-width:760px){.porch .arts{grid-template-columns:1fr}}
+  .porch .art{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;
+    text-decoration:none;position:relative;transition:box-shadow .25s ease,opacity .3s ease;will-change:transform}
+  .porch .art:hover{box-shadow:0 26px 54px rgba(23,58,58,.18)}
+  .porch .art-tag{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .porch .art h3{font-size:clamp(24px,3vw,34px);line-height:1.04;letter-spacing:-.035em;margin:14px 0 12px;padding-right:40px}
+  .porch .art p{color:var(--mut);line-height:1.58;margin:0 0 16px}
+  .porch .art-date{font-family:"Space Mono",monospace;font-size:12px;color:var(--mut)}
+  .porch .art-arrow{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;
+    background:var(--sun);color:#173a3a;display:grid;place-items:center;font-weight:800;transition:transform .25s ease}
+  .porch .art:hover .art-arrow{transform:rotate(45deg)}
+  .porch .art.hide{display:none}
+  .porch .more-row{margin:30px 0 0}
+
+  /* Journey */
+  .porch .track{background:var(--deep);color:#eaf6f1;border-radius:34px;
+    padding:clamp(28px,5vw,54px);overflow:hidden;margin-top:32px;
+    background-image:radial-gradient(560px 260px at 85% 0%,rgba(57,194,184,.35),transparent),linear-gradient(150deg,#0a4a52,#062f36)}
+  .porch .track-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .porch #journey-icon{font-size:36px;display:inline-block;transition:transform .3s ease}
+  .porch .play-btn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;
+    font-weight:800;padding:11px 18px;border-radius:999px;min-height:46px}
+  .porch #chapter-k{font-family:"Space Mono",monospace;color:var(--sun);font-size:12px;letter-spacing:.14em;margin-top:14px}
+  .porch .track h3{font-size:clamp(34px,5vw,60px);letter-spacing:-.04em;line-height:.95;margin:10px 0}
+  .porch .track p{color:#b9d6cf;line-height:1.62;max-width:640px;font-size:17px;min-height:84px;margin:0}
+  .porch .stops{display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:10px;color:#9fc4bc;letter-spacing:.08em}
+
+  /* Guides */
+  .porch .guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  @media(max-width:900px){.porch .guides{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.porch .guides{grid-template-columns:1fr}}
+  .porch .guide{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);
+    border-radius:24px;padding:26px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+  .porch .guide:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(23,58,58,.15)}
+  .porch .guide h3{font-size:23px;letter-spacing:-.03em;line-height:1.12;margin:10px 0}
+  .porch .guide p{color:var(--mut);line-height:1.55;margin:0 0 16px}
+  .porch .guides-foot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:700px){.porch .guides-foot{grid-template-columns:1fr}}
+  .porch .guides-foot>div{border-top:3px solid var(--ink);padding:22px 2px}
+  .porch .guides-foot h3{font-size:25px;letter-spacing:-.03em;margin:9px 0}
+  .porch .guides-foot p{color:var(--mut);line-height:1.58}
+
+  /* Polaris finale */
+  .porch .polaris{border-radius:36px;padding:clamp(32px,6vw,68px);color:#eef6ff;position:relative;overflow:hidden;
+    background:radial-gradient(640px 320px at 80% 0%,#2b4c8c,transparent),linear-gradient(140deg,#050b1c,#0c2142);
+    box-shadow:0 36px 90px rgba(5,11,28,.4)}
+  .porch .polaris-k{color:#ffd166;position:relative;z-index:2}
+  .porch .polaris h2{color:#fff;position:relative;z-index:2}
+  .porch .polaris p{color:#b9c9e8;line-height:1.62;max-width:620px;font-size:18px;position:relative;z-index:2}
+  .porch .polaris .ctas{position:relative;z-index:2}
+  .porch .polaris-btn{background:#ffd166;color:#0c2142}
+  .porch .ghost-light{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .porch .star{position:absolute;background:#fff;border-radius:50%;animation:porch-tw 2.4s ease-in-out infinite alternate}
+  @keyframes porch-tw{from{opacity:.25}to{opacity:1}}
+
+  /* Footer / toast / paws */
+  .porch .pfooter{padding:44px clamp(18px,5vw,56px) 96px;max-width:1240px;margin:auto;
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mut);line-height:1.75}
+  .porch .pfooter a{font-weight:700;padding:5px 2px;display:inline-block;text-decoration:none}
+  .porch .pfooter a:hover{color:var(--coral)}
+  .porch .psst{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em}
+  .porch .signoff{font-size:13px;margin:10px 0 0}
+  #porch-toast{position:fixed;z-index:99;left:50%;bottom:26px;transform:translate(-50%,150px);
+    background:#173a3a;color:#fff;padding:15px 22px;border-radius:999px;font-weight:800;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 44px rgba(0,0,0,.35);
+    text-align:center;max-width:92vw;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+  #porch-toast.on{transform:translate(-50%,0)}
+  .porch-paw{position:fixed;z-index:98;pointer-events:none;font-size:25px;animation:porch-fall 1.7s ease-in forwards}
+  @keyframes porch-fall{to{transform:translateY(200px) rotate(160deg);opacity:0}}
+</style>
+
 <script is:inline define:vars={{ searchIndex }}>
-    // Greeting Logic
-    const hour = new Date().getHours();
-    const greetingElement = document.getElementById('dynamic-greeting');
-    if (greetingElement) {
-        if (hour < 12) greetingElement.innerText = "Good morning! Grab some coffee. ☕";
-        else if (hour < 18) greetingElement.innerText = "Good afternoon! ☀️";
-        else greetingElement.innerText = "Good evening! Time for a dog walk. 🐕";
+(function () {
+  var porch = document.getElementById('porch');
+  if (!porch) return;
+  var $ = function (s) { return porch.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(porch.querySelectorAll(s)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Toast + paw rain ---------- */
+  var toastEl = document.getElementById('porch-toast'), toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 3600);
+  }
+  function paws() {
+    if (reduced) return;
+    for (var i = 0; i < 26; i++) {
+      var p = document.createElement('div');
+      p.className = 'porch-paw';
+      p.textContent = '🐾';
+      p.style.left = (Math.random() * 94) + 'vw';
+      p.style.top = (Math.random() * 38) + 'vh';
+      document.body.appendChild(p);
+      (function (el) { setTimeout(function () { el.remove(); }, 1800); })(p);
     }
+  }
 
-    // Strategic Concierge Search Logic
-    const searchInput = document.getElementById('global-search-input');
-    const resultsContainer = document.getElementById('search-results');
+  /* ---------- Time-aware hello + rotating headline ---------- */
+  var hour = new Date().getHours();
+  var hello = $('#hello-pill');
+  if (hour < 12) hello.textContent = 'Good morning, grab some coffee ☕ · I am Darko';
+  else if (hour < 18) hello.textContent = 'Good afternoon ☀️ · I am Darko, New Jersey by way of Macedonia';
+  else hello.textContent = 'Good evening, time for a dog walk 🐕 · I am Darko';
 
-    if (searchInput && resultsContainer) {
-        searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase();
-            
-            // Hide dropdown if query is too short
-            if (query.length < 2) {
-                resultsContainer.classList.add('opacity-0', 'invisible');
-                return;
-            }
+  var words = ['at the center', 'in charge', 'smiling', 'on the beach', 'curious'];
+  var wi = 0, rotator = $('#rotator');
+  if (!reduced) setInterval(function () {
+    rotator.style.opacity = '0';
+    rotator.style.transform = 'rotate(2deg) translateY(6px)';
+    setTimeout(function () {
+      wi = (wi + 1) % words.length;
+      rotator.textContent = words[wi];
+      rotator.style.opacity = '1';
+      rotator.style.transform = 'rotate(-1.5deg)';
+    }, 300);
+  }, 2700);
 
-            // Filter the index
-            const filtered = searchIndex.filter(item => 
-                item.title.toLowerCase().includes(query) || 
-                item.description.toLowerCase().includes(query) ||
-                item.category.toLowerCase().includes(query)
-            );
+  /* ---------- Day / night sky ---------- */
+  var skyToggle = $('#sky-toggle'), nightBtn = $('#night-btn');
+  function setNight(on, announce) {
+    porch.classList.toggle('night', on);
+    skyToggle.innerHTML = on ? '☀&nbsp; Sunrise' : '☾&nbsp; Night sky';
+    skyToggle.setAttribute('aria-pressed', String(on));
+    nightBtn.textContent = on ? 'Bring the sunrise back' : 'Turn this page to night';
+    if (on && announce) toast('Night mode. Same porch, better stars. Polaris is up there.');
+  }
+  skyToggle.addEventListener('click', function () { setNight(!porch.classList.contains('night'), true); });
+  nightBtn.addEventListener('click', function () {
+    setNight(!porch.classList.contains('night'), true);
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
 
-            // Render results as text instead of interpreting content as HTML.
-            resultsContainer.replaceChildren();
-            if (filtered.length > 0) {
-                for (const item of filtered) {
-                    const link = document.createElement('a');
-                    link.href = item.url;
-                    link.className = 'block p-4 border-b last:border-b-0 border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors';
+  /* ---------- Hero sea canvas: tide follows the cursor ---------- */
+  var canvas = $('#sea'), ctx = canvas.getContext('2d');
+  var W = 0, H = 0, mx = 0.5, t = 0, sunClicks = 0, heroVisible = true;
+  var stars = [];
+  for (var si = 0; si < 180; si++) stars.push([Math.random(), Math.random() * 0.52, Math.random() * 1.8 + 0.4, Math.random() * 6]);
+  function sizeCanvas() {
+    var r = canvas.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    W = canvas.width = Math.round(r.width * dpr);
+    H = canvas.height = Math.round(r.height * dpr);
+  }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+  new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; }).observe($('#hero'));
 
-                    const category = document.createElement('div');
-                    category.className = 'text-xs font-bold text-blue-600 dark:text-blue-400 mb-1 uppercase tracking-wider';
-                    category.textContent = item.category;
-
-                    const title = document.createElement('div');
-                    title.className = 'font-semibold text-[#18181B] dark:text-[#F4F4F5] mb-1';
-                    title.textContent = item.title;
-
-                    const description = document.createElement('div');
-                    description.className = 'text-sm text-[#52525B] dark:text-[#A1A1AA] truncate';
-                    description.textContent = item.description;
-
-                    link.append(category, title, description);
-                    resultsContainer.append(link);
-                }
-            } else {
-                const message = document.createElement('div');
-                message.className = 'p-6 text-center text-[#52525B] dark:text-[#A1A1AA]';
-                const term = document.createElement('span');
-                term.className = 'font-semibold text-[#18181B] dark:text-[#F4F4F5]';
-                term.textContent = e.target.value;
-                message.append('No frameworks or notes found for "', term, '".');
-                resultsContainer.append(message);
-            }
-
-            // Show dropdown
-            resultsContainer.classList.remove('opacity-0', 'invisible');
-        });
-
-        // Close dropdown when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!searchInput.contains(e.target) && !resultsContainer.contains(e.target)) {
-                resultsContainer.classList.add('opacity-0', 'invisible');
-            }
-        });
+  var hero = $('#hero'), photo = $('#hero-photo');
+  hero.addEventListener('pointermove', function (e) {
+    var r = canvas.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width;
+    var my = (e.clientY - r.top) / r.height;
+    if (!reduced) photo.style.transform = 'rotate(' + (1 + mx * 3) + 'deg) translateY(' + ((my - 0.5) * -14) + 'px)';
+  });
+  hero.addEventListener('click', function (e) {
+    if (e.target.closest('a,button')) return;
+    var r = canvas.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    if (Math.hypot(px - 0.78, py - 0.28) < 0.17) {
+      sunClicks++;
+      if (sunClicks >= 3) { sunClicks = 0; paws(); toast('You found it. Nemo approves of sun clickers.'); }
+      else toast('The sun wiggles. ' + (3 - sunClicks) + ' more…');
     }
+  });
+
+  function drawSea() {
+    requestAnimationFrame(drawSea);
+    if (!heroVisible || document.hidden) return;
+    t += reduced ? 0 : 0.012;
+    var night = porch.classList.contains('night');
+    var d = Math.min(window.devicePixelRatio || 1, 1.6);
+    ctx.clearRect(0, 0, W, H);
+    if (night) {
+      stars.forEach(function (s) {
+        ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + s[3]));
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(s[0] * W, s[1] * H, s[2] * d, 0, 7); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      var px = 0.78 * W, py = 0.18 * H;
+      var g = ctx.createRadialGradient(px, py, 0, px, py, 100 * d);
+      g.addColorStop(0, 'rgba(255,225,150,.95)'); g.addColorStop(1, 'rgba(255,225,150,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 100 * d, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffe9a8'; ctx.font = (11 * d) + 'px monospace';
+      ctx.fillText('P O L A R I S', px + 16 * d, py - 12 * d);
+    } else {
+      var sx = 0.78 * W, sy = 0.28 * H + Math.sin(t) * 6 * d;
+      var g2 = ctx.createRadialGradient(sx, sy, 0, sx, sy, 240 * d);
+      g2.addColorStop(0, 'rgba(255,240,190,1)');
+      g2.addColorStop(0.25, 'rgba(255,190,90,.95)');
+      g2.addColorStop(1, 'rgba(255,160,80,0)');
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(sx, sy, 240 * d, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff3cf'; ctx.beginPath(); ctx.arc(sx, sy, 54 * d, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(23,58,58,.65)'; ctx.lineWidth = 2 * d;
+      for (var b = 0; b < 5; b++) {
+        var bx = ((t * 20 + b * 210) % (W / d + 260) - 130) * d;
+        var by = (82 + b * 26 + Math.sin(t * 3 + b) * 8) * d;
+        var f = Math.sin(t * 8 + b * 2) * 7 * d;
+        ctx.beginPath();
+        ctx.moveTo(bx - 13 * d, by + f);
+        ctx.quadraticCurveTo(bx - 4 * d, by - 6 * d, bx, by);
+        ctx.quadraticCurveTo(bx + 4 * d, by - 6 * d, bx + 13 * d, by + f);
+        ctx.stroke();
+      }
+    }
+    var layers = night
+      ? [['rgba(20,80,95,.75)', 0.62, 10], ['rgba(13,65,82,.85)', 0.70, 14], ['rgba(8,45,60,.95)', 0.80, 18], ['#06222e', 0.90, 12]]
+      : [['rgba(70,190,185,.65)', 0.62, 10], ['rgba(35,155,155,.8)', 0.70, 14], ['rgba(13,115,119,.92)', 0.80, 18], ['#0a5c63', 0.90, 12]];
+    layers.forEach(function (L, li) {
+      ctx.fillStyle = L[0];
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (var q = 0; q <= W; q += 8 * d) {
+        var u = q / W;
+        var boost = 1 + 2.4 * Math.exp(-Math.pow(u - mx, 2) / 0.02);
+        ctx.lineTo(q, L[1] * H + Math.sin(u * 9 + t * (1.4 + li * 0.5) + li * 2) * L[2] * d * boost + Math.sin(u * 23 - t * 2) * 4 * d);
+      }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = night ? 'rgba(180,230,225,.45)' : 'rgba(255,255,255,.75)';
+      for (var s2 = 0; s2 < 24; s2++) {
+        var u2 = ((s2 * 137 + li * 53) % 100) / 100;
+        var y2 = L[1] * H + Math.sin(u2 * 9 + t * (1.4 + li * 0.5) + li * 2) * L[2] * d * (1 + 2.4 * Math.exp(-Math.pow(u2 - mx, 2) / 0.02));
+        ctx.beginPath();
+        ctx.ellipse(u2 * W, y2, (9 + ((s2 * 29) % 20)) * d, 2.2 * d, 0, 0, 7);
+        ctx.fill();
+      }
+    });
+  }
+  drawSea();
+
+  /* ---------- Concierge search ---------- */
+  var searchInput = $('#global-search-input'), results = $('#search-results');
+  searchInput.addEventListener('input', function () {
+    var query = searchInput.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (query.length < 2) { results.classList.remove('open'); return; }
+    var hits = searchIndex.filter(function (item) {
+      return item.title.toLowerCase().includes(query) ||
+             item.description.toLowerCase().includes(query) ||
+             item.category.toLowerCase().includes(query);
+    }).slice(0, 7);
+    if (!hits.length) {
+      var empty = document.createElement('div');
+      empty.className = 'sr-empty';
+      empty.textContent = 'Nothing on the porch matches “' + searchInput.value.trim() + '” yet. Try “AI”.';
+      results.appendChild(empty);
+    }
+    hits.forEach(function (item) {
+      var a = document.createElement('a');
+      a.href = item.url;
+      if (item.url.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+      var cat = document.createElement('div'); cat.className = 'sr-cat'; cat.textContent = item.category;
+      var title = document.createElement('div'); title.className = 'sr-title'; title.textContent = item.title;
+      var desc = document.createElement('div'); desc.className = 'sr-desc'; desc.textContent = item.description;
+      a.append(cat, title, desc);
+      results.appendChild(a);
+    });
+    results.classList.add('open');
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.search-shell')) results.classList.remove('open');
+  });
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { results.classList.remove('open'); searchInput.blur(); }
+    if (e.key === 'Enter') {
+      var first = results.querySelector('a');
+      if (first) window.location.href = first.href;
+    }
+  });
+
+  /* ---------- Expanding panels ---------- */
+  $$('.panel').forEach(function (panel) {
+    panel.addEventListener('click', function () {
+      $$('.panel').forEach(function (p) { p.classList.remove('active'); p.setAttribute('aria-expanded', 'false'); });
+      panel.classList.add('active');
+      panel.setAttribute('aria-expanded', 'true');
+    });
+  });
+
+  /* ---------- Glass half full ---------- */
+  var glassRange = $('#glass-range'), glassWater = $('#glass-water'), glassMsg = $('#glass-msg');
+  var bubbles = $('#glass-bubbles');
+  for (var bi = 0; bi < 9; bi++) {
+    var bub = document.createElement('span');
+    bub.className = 'bubble';
+    var size = 4 + Math.random() * 7;
+    bub.style.width = bub.style.height = size + 'px';
+    bub.style.left = (8 + Math.random() * 80) + 'px';
+    bub.style.bottom = (4 + Math.random() * 30) + 'px';
+    bub.style.animationDelay = (Math.random() * 2.4) + 's';
+    bubbles.appendChild(bub);
+  }
+  glassRange.addEventListener('input', function () {
+    var v = Number(glassRange.value);
+    glassWater.style.height = v + '%';
+    glassMsg.textContent =
+      v < 25 ? 'Still not empty. That is the whole point.' :
+      v < 48 ? 'Almost half. Optimism is a discipline, remember?' :
+      v < 62 ? 'Half full. Exactly where the interesting work starts.' :
+      v < 88 ? 'Now we are building something.' :
+               'Careful. Share some. That is tech for good.';
+    if (v >= 98) toast('Full glass. Time to pour one for somebody else.');
+  });
+
+  /* ---------- Live New Jersey clock ---------- */
+  var clock = $('#nj-clock');
+  function tick() {
+    clock.textContent = new Date().toLocaleTimeString('en-US', {
+      timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'
+    });
+  }
+  tick(); setInterval(tick, 15000);
+
+  /* ---------- Nemo fetch game ---------- */
+  var game = $('#game'), dog = $('#dog'), ball = $('#ball'), speech = $('#speech');
+  var scoreEl = $('#fetch-score'), badgeEl = $('#fetch-badge'), moodEl = $('#fetch-mood');
+  var score = 0, busy = false, dogX = 40;
+  var best = Number(localStorage.getItem('nemo-best') || 0);
+  if (best > 0) badgeEl.textContent = 'Your best: ' + best + ' fetches';
+  var lines = ['Got it! Again?', '10/10 throw. Probably.', 'I was built for this.',
+               'AI could never.', 'Beach cardio, done.', 'Tell Darko I earned a treat.'];
+  function badgeFor(n) {
+    return n >= 10 ? 'Badge: Legend 🏆' : n >= 5 ? 'Badge: Fetch Pro ⭐' :
+           n >= 1 ? 'Badge: Friend of Nemo 🐾' : 'Badge: Warming up';
+  }
+  function throwBall(tx) {
+    if (busy) return;
+    var r = game.getBoundingClientRect();
+    tx = Math.max(34, Math.min(r.width - 44, tx));
+    busy = true;
+    moodEl.textContent = 'Nemo is ON IT';
+    ball.style.display = 'block';
+    var sx = dogX + 92, sy = r.height - 148, landY = r.height - 88, start = performance.now();
+    (function fly(now) {
+      var p = Math.min(1, (now - start) / (reduced ? 60 : 620));
+      ball.style.left = (sx + (tx - sx) * p) + 'px';
+      ball.style.top = (sy + (landY - sy) * p - Math.sin(p * Math.PI) * 178) + 'px';
+      if (p < 1) requestAnimationFrame(fly); else chase(tx, r);
+    })(start);
+  }
+  function chase(tx, r) {
+    var from = dogX, to = Math.max(6, Math.min(r.width - 138, tx - 90));
+    var st = performance.now(), dur = reduced ? 60 : Math.max(430, Math.abs(to - from) * 1.5);
+    dog.style.transform = 'scaleX(' + (to < from ? -1 : 1) + ')';
+    (function run(now) {
+      var p = Math.min(1, (now - st) / dur), e = 1 - Math.pow(1 - p, 2);
+      dogX = from + (to - from) * e;
+      dog.style.left = dogX + 'px';
+      dog.style.bottom = (58 + Math.abs(Math.sin(p * 22)) * 13) + 'px';
+      if (p < 1) { requestAnimationFrame(run); return; }
+      dog.style.bottom = '58px';
+      ball.style.display = 'none';
+      score++;
+      if (score > best) { best = score; localStorage.setItem('nemo-best', String(best)); }
+      scoreEl.textContent = 'Fetches: ' + score;
+      badgeEl.textContent = badgeFor(score);
+      moodEl.textContent = score >= 10 ? 'Legend status unlocked' : 'Nemo is ready';
+      speech.textContent = score === 10 ? '10 fetches! You are family now.' :
+                           score === 5 ? 'Badge earned. Nemo is thrilled.' :
+                           lines[(score - 1) % lines.length];
+      speech.style.display = 'block';
+      speech.style.left = Math.max(10, Math.min(r.width - 240, dogX + 42)) + 'px';
+      speech.style.bottom = '186px';
+      if (score === 5 || score === 10) paws();
+      setTimeout(function () { speech.style.display = 'none'; busy = false; }, 1500);
+    })(st);
+  }
+  game.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return;
+    var r = game.getBoundingClientRect();
+    throwBall(e.clientX - r.left);
+  });
+  $('#throw-btn').addEventListener('click', function () {
+    var r = game.getBoundingClientRect();
+    throwBall(70 + Math.random() * (r.width - 140));
+  });
+
+  /* ---------- Article filters + 3D tilt ---------- */
+  $$('#article-chips .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      $$('#article-chips .chip').forEach(function (c) { c.classList.remove('on'); });
+      chip.classList.add('on');
+      var f = chip.getAttribute('data-filter');
+      $$('.art').forEach(function (a) {
+        a.classList.toggle('hide', f !== 'all' && a.getAttribute('data-shelf') !== f);
+      });
+    });
+  });
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    $$('.art').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var u = (e.clientX - r.left) / r.width - 0.5;
+        var v = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(900px) rotateY(' + (u * 6) + 'deg) rotateX(' + (-v * 6) + 'deg) translateY(-4px)';
+      });
+      card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Journey scrubber + autoplay ---------- */
+  var chapters = [
+    ['CHAPTER 01 · ORIGINS', 'Veles, Macedonia',
+     'Where the story starts. A small city, a big family table, and a habit that never left: people first, everything else is a tool.', '☀'],
+    ['CHAPTER 02 · THE SHORE', 'New Jersey, home',
+     'An ocean away, same compass. Beach runs, dogs, soccer, and building a life where the favorite place is still offline.', '🌊'],
+    ['CHAPTER 03 · THE CRAFT', 'Product, at human scale',
+     'Years of product and strategy taught one lesson on repeat: the metric is never the person. Understand people, not just their data.', '🧭'],
+    ['CHAPTER 04 · NOW', 'AI, with optimism',
+     'Leading consumer AI strategy and agentic experiences at Gap Inc., writing in public, and asking whether our North Stars still point the right way.', '✦']
+  ];
+  var jRange = $('#journey-range'), jIcon = $('#journey-icon');
+  function showChapter() {
+    var i = Math.min(3, Math.round(Number(jRange.value) / 100));
+    $('#chapter-k').textContent = chapters[i][0];
+    $('#chapter-title').textContent = chapters[i][1];
+    $('#chapter-body').textContent = chapters[i][2];
+    jIcon.textContent = chapters[i][3];
+    jIcon.style.transform = 'translateX(' + (Number(jRange.value) / 300 * 180) + 'px)';
+  }
+  jRange.addEventListener('input', showChapter);
+  var playing = false, playTimer;
+  $('#journey-play').addEventListener('click', function () {
+    var btn = this;
+    if (playing) {
+      playing = false; clearInterval(playTimer);
+      btn.textContent = '▶ Play the journey';
+      return;
+    }
+    playing = true;
+    btn.textContent = '⏸ Pause';
+    if (Number(jRange.value) >= 300) jRange.value = '0';
+    playTimer = setInterval(function () {
+      jRange.value = String(Math.min(300, Number(jRange.value) + 3));
+      showChapter();
+      if (Number(jRange.value) >= 300) {
+        playing = false; clearInterval(playTimer);
+        btn.textContent = '▶ Play it again';
+        toast('That is the story so far. The next chapter is being written.');
+      }
+    }, 50);
+  });
+
+  /* ---------- Polaris card stars ---------- */
+  var polaris = $('#polaris-card');
+  for (var j = 0; j < 80; j++) {
+    var st = document.createElement('span');
+    st.className = 'star';
+    var z = Math.random() * 2.4 + 0.8;
+    st.style.width = st.style.height = z + 'px';
+    st.style.left = (Math.random() * 100) + '%';
+    st.style.top = (Math.random() * 100) + '%';
+    st.style.animationDelay = (Math.random() * 2) + 's';
+    polaris.appendChild(st);
+  }
+
+  /* ---------- Scroll reveals ---------- */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.06 });
+  $$('.reveal').forEach(function (el) { io.observe(el); });
+
+  /* ---------- Easter egg: type NEMO ---------- */
+  var buf = '';
+  window.addEventListener('keydown', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    buf = (buf + e.key.toLowerCase()).slice(-4);
+    if (buf === 'nemo') {
+      paws();
+      toast('You typed the magic word. Nemo sends his love.');
+      document.getElementById('nemo').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    }
+  });
+})();
 </script>
