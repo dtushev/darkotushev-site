@@ -6,7 +6,7 @@ Make darkotushev.com a living, human-centered professional portfolio. Preserve t
 ## Prioritized backlog
 | Priority | Work | Status / acceptance |
 | --- | --- | --- |
-| P0 | Homepage search safety (PR #1) | Source reviewed; desktop/mobile browser smoke tests passed on 5b8f620; audit review pending |
+| P0 | Homepage search safety (PR #1) | Merged December 14; prior desktop/mobile smoke tests passed; live verification and security maintenance separate |
 | P0 | Automated build checks | Build and Chromium tests passed on 5b8f620; audit reporting added |
 | P0 | Release process | Verify preview, then merge only after checks and review; confirm live deployment |
 | P1 | Baseline site audit | Inventory pages, mobile usability, accessibility, metadata, links and performance |
@@ -56,3 +56,8 @@ Make darkotushev.com a living, human-centered professional portfolio. Preserve t
 - Main remains cd2b7d8d6a963abe8a1d911ccc0d18796de6afce; both PRs remain drafts. PR #1 candidate a054f686030fdd0d77a116d1e379ae5dfdae3b5a passed GitHub and Cloudflare checks. Job 146654138971 execution logs confirm desktop 1280px and mobile 390px search smoke tests; both audit scopes reported 21 affected packages (13 high, 8 moderate). No new local browser run.
 - Added isolated non-forced lockfile remediation experiment to existing CI in commit 98b5dfd46546cd0c641a69e91bcca69c4182b0a5. It copies manifests to runner temporary storage, disables install scripts, reports candidate audit counts and version changes, checks that package.json is unchanged, and uploads candidate lockfile and audit for seven days. Existing application lockfile and regression tests remain unchanged. Candidate execution pending; review resulting dependency diff and test the actual candidate before adopting or releasing it.
 - PR #2 remains draft with successful Cloudflare check; author review outstanding. No production merge or publication.
+
+### 2026-12-18
+- Confirmed PRs #1 and #2 merged December 14. PRs #4 (newsletter), #5 (article metadata) and #6 (optional llms.txt) remain open. Preserve concurrent work.
+- Corrected Polaris Shift positioning in PR #6 to independent AI strategy and research publication; source read-back verified at 7781c08. Existing link list retained. Converted PR #6 to draft pending fresh build, browser and Cloudflare checks and link verification. No ranking or discovery benefit established.
+- No article publication or production merge initiated. Next: complete PR #6 release gates, then homepage positioning audit. Archived dependency experiment not reopened.
