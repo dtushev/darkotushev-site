@@ -288,6 +288,17 @@ const searchIndex = [
       <div id="speech" role="status" aria-live="polite"></div>
       <button class="throw-btn" id="throw-btn" type="button">Throw the ball 🎾</button>
     </div>
+    <div class="nemo-card" id="nemo-card" hidden>
+      <div>
+        <span class="k">Nemo score card</span>
+        <p class="nemo-card-line" id="nemo-card-line" aria-live="polite"></p>
+        <p class="nemo-card-note">Send it to someone who could use a morale boost today. That is the whole strategy.</p>
+      </div>
+      <div class="nemo-card-btns">
+        <button class="btn solid" id="nemo-share" type="button">Share my score</button>
+        <button class="btn ghost" id="nemo-copy" type="button">Copy score text</button>
+      </div>
+    </div>
   </section>
 
   <!-- ======================= WRITING ======================= -->
@@ -598,6 +609,15 @@ const searchIndex = [
   .porch .throw-btn{position:absolute;z-index:6;right:18px;bottom:18px;border:0;background:#173a3a;color:#fff;
     font-weight:800;padding:14px 20px;border-radius:999px;min-height:50px;box-shadow:0 14px 30px rgba(23,58,58,.35)}
   .porch .throw-btn:hover{transform:translateY(-2px)}
+  .porch .nemo-card{margin-top:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:26px;padding:22px 26px;display:flex;gap:22px;align-items:center;
+    justify-content:space-between;flex-wrap:wrap;box-shadow:0 18px 44px rgba(122,52,31,.12)}
+  .porch .nemo-card[hidden]{display:none}
+  .porch .nemo-card-line{font-family:Newsreader,Georgia,serif;font-size:clamp(21px,3vw,28px);
+    line-height:1.25;margin:6px 0 4px;max-width:560px}
+  .porch .nemo-card-note{color:var(--mut);margin:0;line-height:1.5}
+  .porch .nemo-card-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .porch .nemo-card-btns .btn{min-height:48px}
 
   /* Writing */
   .porch .chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
@@ -923,7 +943,7 @@ const searchIndex = [
   /* ---------- Nemo fetch game ---------- */
   var game = $('#game'), dog = $('#dog'), ball = $('#ball'), speech = $('#speech');
   var scoreEl = $('#fetch-score'), badgeEl = $('#fetch-badge'), moodEl = $('#fetch-mood');
-  var score = 0, busy = false, dogX = 40;
+  var score = 0, busy = false, dogX = 40, lastMorale = '';
   var best = Number(localStorage.getItem('nemo-best') || 0);
   if (best > 0) badgeEl.textContent = 'Your best: ' + best + ' fetches';
   var lines = [
@@ -998,6 +1018,8 @@ const searchIndex = [
       speech.textContent = score === 10 ? '10 fetches. Legend status. Morale at maximum wag.' :
                            score === 5 ? 'Badge earned. Nemo promotes you to Senior Fetch Engineer.' :
                            nextLine();
+      lastMorale = speech.textContent;
+      updateNemoCard();
       speech.style.display = 'block';
       speech.style.left = Math.max(10, Math.min(r.width - 310, dogX + 36)) + 'px';
       speech.style.bottom = '190px';
@@ -1009,6 +1031,35 @@ const searchIndex = [
     if (e.target.closest('button')) return;
     var r = game.getBoundingClientRect();
     throwBall(e.clientX - r.left);
+  });
+  function nemoShareText() {
+    var badge = badgeFor(score).replace('Badge: ', '');
+    return 'I played fetch with Nemo, Chief Morale Officer at darkotushev.com. ' +
+      score + (score === 1 ? ' fetch' : ' fetches') + ', badge: ' + badge + '. ' +
+      'Nemo says: "' + lastMorale + '" Your turn: https://darkotushev.com/#nemo';
+  }
+  function updateNemoCard() {
+    var card = $('#nemo-card');
+    if (!card || score < 1) return;
+    card.hidden = false;
+    $('#nemo-card-line').textContent = score + (score === 1 ? ' fetch' : ' fetches') +
+      ' with Nemo. ' + badgeFor(score) + '. "' + lastMorale + '"';
+  }
+  $('#nemo-copy').addEventListener('click', function (e) {
+    var btn = e.currentTarget;
+    function done() { btn.textContent = 'Copied, go spread morale'; toast('Score copied. Nemo approves.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(nemoShareText()).then(done, function () { toast('Copy blocked here, screenshot the card instead.'); });
+    } else { toast('Copy blocked here, screenshot the card instead.'); }
+  });
+  $('#nemo-share').addEventListener('click', function () {
+    var text = nemoShareText();
+    if (navigator.share) {
+      navigator.share({ title: 'Fetch with Nemo', text: text, url: 'https://darkotushev.com/#nemo' })
+        .catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Score copied. Nemo approves.'); });
+    } else { toast('Screenshot the card, Nemo will understand.'); }
   });
   $('#throw-btn').addEventListener('click', function () {
     var r = game.getBoundingClientRect();
