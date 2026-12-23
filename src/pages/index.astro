@@ -304,9 +304,9 @@ const searchIndex = [
   <!-- ======================= THE STAR MOVED (story) ======================= -->
   <span id="watch17" aria-hidden="true"></span>
   <section class="wrap reveal tight-top" id="story">
-    <span class="k">A short story, about a minute</span>
-    <h2>The star <em>moved.</em></h2>
-    <p class="sub">Not a recap of this website. One story, in five scenes, about the plan that got me here, and why I had to let it go. Tap through it. The last scene is yours.</p>
+    <span class="k">A short story about strategy, about a minute</span>
+    <h2>The map is<br />redrawing <em>itself.</em></h2>
+    <p class="sub">Every generation gets a map. AI just handed us one that updates daily, usually before coffee. Five little scenes, one big idea, and the last call is yours.</p>
     <div class="story">
       <figure class="story-frame">
         <img src="/beach-photo.jpg" alt="Darko and his dogs having a blast on the beach" loading="lazy" />
@@ -315,16 +315,16 @@ const searchIndex = [
           <span class="story-trail" id="story-trail"></span>
         </div>
         <div class="story-shade" aria-hidden="true"></div>
-        <p class="story-place" id="story-place">Scene 1 · Veles, North Macedonia</p>
+        <p class="story-place" id="story-place">Scene 1 · The old map</p>
         <p class="story-caption" id="story-caption" aria-live="polite"></p>
       </figure>
       <div class="story-side">
         <ol class="story-route" id="story-route" aria-label="Story progress">
-          <li class="on">Veles</li><li>Atlantic</li><li>New Jersey</li><li>The shift</li><li>Your call</li>
+          <li class="on">Old map</li><li>Kitchen</li><li>Green dashboard</li><li>Teammate</li><li>Your call</li>
         </ol>
         <p class="story-body" id="story-body" aria-live="polite"></p>
         <div class="story-choice" id="story-choice" hidden>
-          <p class="story-q">Where has your star moved this year?</p>
+          <p class="story-q">So, where is your map redrawing itself?</p>
           <div class="story-btns" role="group" aria-label="Stay, adjust, or shift">
             <button type="button" data-call="stay">Stay</button>
             <button type="button" data-call="adjust">Adjust</button>
@@ -341,7 +341,7 @@ const searchIndex = [
           <button class="btn solid" id="story-next" type="button">Next scene →</button>
           <button class="btn ghost" id="story-auto" type="button" aria-pressed="false">▶ Play it for me</button>
         </div>
-        <p class="story-note">Nemo, Chief Morale Officer, has never once drifted. He checks the star, then runs at it.</p>
+        <p class="story-note">Nemo, Chief Morale Officer, reviewed this story. His strategy: check the human, then run at the ball. Honestly, solid.</p>
       </div>
     </div>
   </section>
@@ -1141,26 +1141,26 @@ const searchIndex = [
 
   /* ---------- The star moved, story ---------- */
   var scenes = [
-    { place: 'Scene 1 · Veles, North Macedonia', star: [10, 30],
-      caption: 'Every kid picks a star.',
-      body: 'Mine was simple, and I could see it from home in Veles: <b>build a good life, take care of your people, make the family table proud.</b> For years that star did its job. It told me what to study, what to chase, what to say no to.' },
-    { place: 'Scene 2 · Crossing the Atlantic', star: [34, 16],
-      caption: 'Then I followed it across an ocean.',
-      body: 'Here is the part nobody puts on the poster: <b>the star did not move, but everything under it did.</b> New country, new language in my head at work, new rules. The plan still pointed the right way. It just no longer described the ground I was standing on.' },
-    { place: 'Scene 3 · New Jersey', star: [55, 24],
-      caption: 'So I built a life under a different sky.',
-      body: 'New Jersey gave me the porch, the beach, the dogs, the work I love. And a quiet lesson I keep relearning: <b>the plan that got you here is not the plan that gets you there.</b> Holding on to it too tightly is its own kind of getting lost.' },
-    { place: 'Scene 4 · The shift', star: [76, 10],
-      caption: 'Then AI arrived, and the star moved again.',
-      body: 'Not a little. A lot. The tools changed, the customer changed, the questions changed. I could pretend the old map still worked, or I could do the honest thing: <b>look up, find where the star actually is now, and move.</b> That looking up is most of my job today.' },
+    { place: 'Scene 1 · The old map', star: [10, 30],
+      caption: 'Every generation gets a map.',
+      body: 'The plan. The org chart. The career ladder. Nice, tidy maps that mostly stayed still while you climbed them. <b>Then AI showed up and handed everyone a map that redraws itself daily.</b> Sometimes hourly. Usually right after you printed it.' },
+    { place: 'Scene 2 · The kitchen counter', star: [34, 16],
+      caption: 'Now the map talks back.',
+      body: 'You ask an assistant for help at the kitchen counter, hands full, dog supervising. It answers like a helpful neighbor. Lovely. Also new: <b>the map is no longer something you read. It is something you talk to,</b> argue with, and occasionally have to tell, no, not like that.' },
+    { place: 'Scene 3 · The green dashboard', star: [55, 24],
+      caption: 'Every metric was green. Customers left anyway.',
+      body: 'My favorite strategy horror story, and it is a true genre: the dashboard glows green, the meeting feels great, and real humans quietly walk away. <b>AI can measure a thousand things. Noticing the one human thing that matters is still your job.</b>' },
+    { place: 'Scene 4 · Teammate, not vending machine', star: [76, 10],
+      caption: 'Kids already get it.',
+      body: 'Watch a kid with AI. They do not treat it like a vending machine, insert prompt, receive answer. They treat it like a teammate: try this, no, funnier, again. <b>That is the whole skill. Curiosity in, judgment out.</b> The tool is fast. The taste is yours.' },
     { place: 'Scene 5 · Your call', star: [88, 18],
-      caption: 'Your North Star is not a place.',
-      body: 'It is a direction you keep checking. <b>Stay, adjust, or shift, but never drift.</b> Drifting is the only real failure, because it feels like rest and costs you years. So, honestly, and just for you:' }
+      caption: 'AI can draw a thousand maps.',
+      body: 'Only you can pick where home is. <b>Stay, adjust, or shift, but stay human.</b> The map will keep redrawing itself either way, that part is not up to us. Where you point it, and who you stay while you travel, that part is.' }
   ];
   var calls = {
-    stay: 'Staying is a decision too, and a brave one when you make it on purpose. Check the star, say why it still fits, then run at it like Nemo runs at the beach.',
-    adjust: 'Adjusting is where most of the good life happens. Same star, new route. Small correction today beats a dramatic rescue next year.',
-    shift: 'Shifting means the star itself moved, and you noticed. That is not quitting. That is navigation. Pick the new direction, tell one person, take the first step this week.'
+    stay: 'Staying, on purpose. Bold and underrated. Keep the destination, let AI carry the busywork, and spend the saved hours on actual humans. Nemo approves this plan.',
+    adjust: 'Adjusting. Same home, smarter route. That is most of strategy, honestly: small corrections, made early, with a smile, before the map makes them for you.',
+    shift: 'Shifting. New destination, same human. Tell one person, take one small step this week, and let the map catch up. It redraws daily anyway, it can keep up with you.'
   };
   var sceneI = 0, autoTimer = null, myCall = '';
   function showScene() {
@@ -1213,14 +1213,14 @@ const searchIndex = [
   });
   function callText() {
     var word = myCall ? myCall.charAt(0).toUpperCase() + myCall.slice(1) : 'Checking';
-    return 'My star moved this year. My call: ' + word + '. Stay, adjust, or shift, but never drift. https://darkotushev.com/#story';
+    return 'The map is redrawing itself. My call: ' + word + '. Stay, adjust, or shift, but stay human. https://darkotushev.com/#story';
   }
   $('#story-share').addEventListener('click', function () {
-    if (navigator.share) { navigator.share({ title: 'The star moved', text: callText(), url: 'https://darkotushev.com/#story' }).catch(function () {}); }
-    else if (navigator.clipboard) { navigator.clipboard.writeText(callText()).then(function () { toast('Your line is copied. Send it to someone drifting.'); }); }
+    if (navigator.share) { navigator.share({ title: 'The map is redrawing itself', text: callText(), url: 'https://darkotushev.com/#story' }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(callText()).then(function () { toast('Your line is copied. Send it to a fellow map reader.'); }); }
   });
   $('#story-copy').addEventListener('click', function () {
-    if (navigator.clipboard) { navigator.clipboard.writeText(callText()).then(function () { toast('Copied. Never drift.'); }); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(callText()).then(function () { toast('Copied. Stay human.'); }); }
   });
   showScene();
 
