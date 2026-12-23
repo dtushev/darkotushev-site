@@ -301,32 +301,47 @@ const searchIndex = [
     </div>
   </section>
 
-  <!-- ======================= 17 SECONDS ======================= -->
-  <section class="wrap reveal tight-top" id="watch17">
-    <span class="k">Watch in 17 seconds</span>
-    <h2>The porch, <em>in 17 seconds.</em></h2>
-    <p class="sub">No pitch deck. Press play and get the whole idea: people first, glass half full, AI with the human still at the center. Captions are right on the frame.</p>
-    <div class="watch17">
-      <figure class="watch17-frame">
+  <!-- ======================= THE STAR MOVED (story) ======================= -->
+  <span id="watch17" aria-hidden="true"></span>
+  <section class="wrap reveal tight-top" id="story">
+    <span class="k">A short story, about a minute</span>
+    <h2>The star <em>moved.</em></h2>
+    <p class="sub">Not a recap of this website. One story, in five scenes, about the plan that got me here, and why I had to let it go. Tap through it. The last scene is yours.</p>
+    <div class="story">
+      <figure class="story-frame">
         <img src="/beach-photo.jpg" alt="Darko and his dogs having a blast on the beach" loading="lazy" />
-        <div class="watch17-shade" aria-hidden="true"></div>
-        <p class="watch17-caption" id="watch17-caption" aria-live="polite">Hi, I am Darko. This is my front porch on the internet.</p>
-        <div class="watch17-progress" aria-hidden="true"><i id="watch17-bar"></i></div>
-        <span class="watch17-time" id="watch17-time">0:00 / 0:17</span>
-      </figure>
-      <div class="watch17-side">
-        <ol class="watch17-chapters">
-          <li><button type="button" data-watch17="0"><b>0:00</b> Hello from the porch</button></li>
-          <li><button type="button" data-watch17="4"><b>0:04</b> People first</button></li>
-          <li><button type="button" data-watch17="8"><b>0:08</b> Agents help, humans approve</button></li>
-          <li><button type="button" data-watch17="12"><b>0:12</b> Glass half full</button></li>
-          <li><button type="button" data-watch17="15"><b>0:15</b> Come say hi</button></li>
-        </ol>
-        <div class="watch17-btns">
-          <button class="btn solid" id="watch17-play" type="button">▶ Play 17 seconds</button>
-          <button class="btn ghost" id="watch17-share" type="button">Share this</button>
+        <div class="story-sky" aria-hidden="true">
+          <i class="story-star" id="story-star">✦</i>
+          <span class="story-trail" id="story-trail"></span>
         </div>
-        <p class="watch17-note">Nemo reviewed the cut. He asked for more beach. Fair.</p>
+        <div class="story-shade" aria-hidden="true"></div>
+        <p class="story-place" id="story-place">Scene 1 · Veles, North Macedonia</p>
+        <p class="story-caption" id="story-caption" aria-live="polite"></p>
+      </figure>
+      <div class="story-side">
+        <ol class="story-route" id="story-route" aria-label="Story progress">
+          <li class="on">Veles</li><li>Atlantic</li><li>New Jersey</li><li>The shift</li><li>Your call</li>
+        </ol>
+        <p class="story-body" id="story-body" aria-live="polite"></p>
+        <div class="story-choice" id="story-choice" hidden>
+          <p class="story-q">Where has your star moved this year?</p>
+          <div class="story-btns" role="group" aria-label="Stay, adjust, or shift">
+            <button type="button" data-call="stay">Stay</button>
+            <button type="button" data-call="adjust">Adjust</button>
+            <button type="button" data-call="shift">Shift</button>
+          </div>
+          <p class="story-answer" id="story-answer" aria-live="polite"></p>
+          <div class="story-btns">
+            <button class="btn solid" id="story-share" type="button" hidden>Share my call</button>
+            <button class="btn ghost" id="story-copy" type="button" hidden>Copy my line</button>
+          </div>
+        </div>
+        <div class="story-nav">
+          <button class="btn ghost" id="story-back" type="button" disabled>← Back</button>
+          <button class="btn solid" id="story-next" type="button">Next scene →</button>
+          <button class="btn ghost" id="story-auto" type="button" aria-pressed="false">▶ Play it for me</button>
+        </div>
+        <p class="story-note">Nemo, Chief Morale Officer, has never once drifted. He checks the star, then runs at it.</p>
       </div>
     </div>
   </section>
@@ -725,22 +740,32 @@ const searchIndex = [
   .porch-paw{position:fixed;z-index:98;pointer-events:none;font-size:25px;animation:porch-fall 1.7s ease-in forwards}
   @keyframes porch-fall{to{transform:translateY(200px) rotate(160deg);opacity:0}}
 
-  /* 17 seconds on the porch */
-  .porch .watch17{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:center;margin-top:26px}
-  .porch .watch17-frame{position:relative;margin:0;border-radius:32px;overflow:hidden;aspect-ratio:9/13;max-height:560px;width:100%;box-shadow:0 24px 60px rgba(13,60,66,.25);background:#0a3542}
-  .porch .watch17-frame img{width:100%;height:100%;object-fit:cover;object-position:47% 50%;display:block}
-  .porch .watch17-shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(4,32,38,.88))}
-  .porch .watch17-caption{position:absolute;left:20px;right:20px;bottom:52px;margin:0;color:#fff;font-family:Newsreader,Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-  .porch .watch17-progress{position:absolute;left:20px;right:20px;bottom:34px;height:6px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
-  .porch .watch17-progress i{display:block;height:100%;width:0;background:#ffd166;border-radius:99px}
-  .porch .watch17-time{position:absolute;left:20px;bottom:10px;color:#fff;font-size:12px;letter-spacing:.08em}
-  .porch .watch17-chapters{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
-  .porch .watch17-chapters button{width:100%;text-align:left;min-height:48px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer}
-  .porch .watch17-chapters button.on{border-color:#0d7377;box-shadow:0 0 0 2px rgba(13,115,119,.25)}
-  .porch .watch17-chapters b{color:#0d7377;margin-right:10px}
-  .porch .watch17-btns{display:flex;gap:10px;flex-wrap:wrap}
-  .porch .watch17-note{color:var(--mut);margin:16px 0 0}
-  @media(max-width:760px){.porch .watch17{grid-template-columns:1fr}.porch .watch17-frame{max-width:420px;margin:auto}}
+  /* The star moved, story */
+  .porch .story{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:30px;align-items:center;margin-top:28px}
+  .porch .story-frame{position:relative;margin:0;border-radius:32px;overflow:hidden;aspect-ratio:9/12;max-height:600px;width:100%;box-shadow:0 24px 60px rgba(13,60,66,.25);background:#0a3542}
+  .porch .story-frame img{width:100%;height:100%;object-fit:cover;object-position:47% 55%;display:block}
+  .porch .story-sky{position:absolute;inset:0 0 auto;height:46%;background:linear-gradient(rgba(5,20,38,.72),transparent)}
+  .porch .story-star{position:absolute;top:12%;left:10%;color:#ffd166;font-style:normal;font-size:34px;text-shadow:0 0 18px #ffd166;transition:left 1.1s cubic-bezier(.4,0,.2,1),top 1.1s cubic-bezier(.4,0,.2,1)}
+  .porch .story-trail{position:absolute;top:calc(12% + 20px);left:10%;height:2px;width:0;background:linear-gradient(90deg,transparent,rgba(255,209,102,.85));transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+  .porch .story-shade{position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent,rgba(4,32,38,.9))}
+  .porch .story-place{position:absolute;left:20px;right:20px;bottom:96px;margin:0;color:#ffd166;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .porch .story-caption{position:absolute;left:20px;right:20px;bottom:22px;margin:0;color:#fff;font-family:Newsreader,Georgia,serif;font-size:clamp(23px,3vw,31px);line-height:1.18;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+  .porch .story-route{list-style:none;display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px;padding:0}
+  .porch .story-route li{padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:13px;font-weight:700}
+  .porch .story-route li.on{background:#0d7377;border-color:#0d7377;color:#fff}
+  .porch .story-route li.done{color:#0d7377;border-color:#0d7377}
+  .porch .story-body{font-size:clamp(19px,2.2vw,23px);line-height:1.55;margin:0 0 22px;min-height:150px}
+  .porch .story-body b{color:#0d7377}
+  .porch .story-q{font-family:Newsreader,Georgia,serif;font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+  .porch .story-btns{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+  .porch .story-btns button[data-call]{flex:1;min-width:96px;min-height:54px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+  .porch .story-btns button[data-call].on{border-color:#e65335;background:#e65335;color:#fff}
+  .porch .story-answer{font-size:18px;line-height:1.55;margin:0 0 16px}
+  .porch .story-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .porch .story-nav button:disabled{opacity:.4;cursor:default}
+  .porch .story-note{color:var(--mut);margin:18px 0 0;line-height:1.5}
+  @media(max-width:760px){.porch .story{grid-template-columns:1fr}.porch .story-frame{max-width:440px;margin:auto}.porch .story-body{min-height:0}}
+  @media(prefers-reduced-motion:reduce){.porch .story-star,.porch .story-trail{transition:none}}
 </style>
 
 <script is:inline define:vars={{ searchIndex }}>
@@ -1114,50 +1139,90 @@ const searchIndex = [
   });
 
 
-  /* ---------- 17 seconds on the porch ---------- */
-  var w17Lines = [
-    [0, 'Hi, I am Darko. This is my front porch on the internet.'],
-    [4, 'People first. Everything else is a tool.'],
-    [8, 'Agents can help with the busywork. The human still approves.'],
-    [12, 'Glass half full is not a mood. It is a strategy.'],
-    [15, 'Come say hi. Nemo is already waiting.']
+  /* ---------- The star moved, story ---------- */
+  var scenes = [
+    { place: 'Scene 1 · Veles, North Macedonia', star: [10, 30],
+      caption: 'Every kid picks a star.',
+      body: 'Mine was simple, and I could see it from home in Veles: <b>build a good life, take care of your people, make the family table proud.</b> For years that star did its job. It told me what to study, what to chase, what to say no to.' },
+    { place: 'Scene 2 · Crossing the Atlantic', star: [34, 16],
+      caption: 'Then I followed it across an ocean.',
+      body: 'Here is the part nobody puts on the poster: <b>the star did not move, but everything under it did.</b> New country, new language in my head at work, new rules. The plan still pointed the right way. It just no longer described the ground I was standing on.' },
+    { place: 'Scene 3 · New Jersey', star: [55, 24],
+      caption: 'So I built a life under a different sky.',
+      body: 'New Jersey gave me the porch, the beach, the dogs, the work I love. And a quiet lesson I keep relearning: <b>the plan that got you here is not the plan that gets you there.</b> Holding on to it too tightly is its own kind of getting lost.' },
+    { place: 'Scene 4 · The shift', star: [76, 10],
+      caption: 'Then AI arrived, and the star moved again.',
+      body: 'Not a little. A lot. The tools changed, the customer changed, the questions changed. I could pretend the old map still worked, or I could do the honest thing: <b>look up, find where the star actually is now, and move.</b> That looking up is most of my job today.' },
+    { place: 'Scene 5 · Your call', star: [88, 18],
+      caption: 'Your North Star is not a place.',
+      body: 'It is a direction you keep checking. <b>Stay, adjust, or shift, but never drift.</b> Drifting is the only real failure, because it feels like rest and costs you years. So, honestly, and just for you:' }
   ];
-  var w17T = 0, w17Timer = null;
-  function w17Show() {
-    var line = w17Lines[0][1];
-    w17Lines.forEach(function (l) { if (w17T >= l[0]) line = l[1]; });
-    $('#watch17-caption').textContent = line;
-    $('#watch17-bar').style.width = (w17T / 17 * 100) + '%';
-    $('#watch17-time').textContent = '0:' + String(Math.floor(w17T)).padStart(2, '0') + ' / 0:17';
-    $$('[data-watch17]').forEach(function (b) {
-      var start = Number(b.getAttribute('data-watch17'));
-      b.classList.toggle('on', w17T >= start && (start === 15 || w17T < start + 4));
+  var calls = {
+    stay: 'Staying is a decision too, and a brave one when you make it on purpose. Check the star, say why it still fits, then run at it like Nemo runs at the beach.',
+    adjust: 'Adjusting is where most of the good life happens. Same star, new route. Small correction today beats a dramatic rescue next year.',
+    shift: 'Shifting means the star itself moved, and you noticed. That is not quitting. That is navigation. Pick the new direction, tell one person, take the first step this week.'
+  };
+  var sceneI = 0, autoTimer = null, myCall = '';
+  function showScene() {
+    var sc = scenes[sceneI];
+    $('#story-place').textContent = sc.place;
+    $('#story-caption').textContent = sc.caption;
+    $('#story-body').innerHTML = sc.body;
+    var star = $('#story-star'), trail = $('#story-trail');
+    star.style.left = sc.star[0] + '%'; star.style.top = sc.star[1] + '%';
+    trail.style.width = Math.max(0, sc.star[0] - 8) + '%';
+    $$('#story-route li').forEach(function (li, i) {
+      li.classList.toggle('on', i === sceneI);
+      li.classList.toggle('done', i < sceneI);
     });
+    $('#story-back').disabled = sceneI === 0;
+    $('#story-next').textContent = sceneI === scenes.length - 1 ? 'Start over ↺' : 'Next scene →';
+    $('#story-choice').hidden = sceneI !== scenes.length - 1;
   }
-  function w17Stop(label) {
-    if (w17Timer) clearInterval(w17Timer);
-    w17Timer = null;
-    $('#watch17-play').textContent = label;
+  function stopAuto() {
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = null;
+    var b = $('#story-auto'); b.textContent = '▶ Play it for me'; b.setAttribute('aria-pressed', 'false');
   }
-  $('#watch17-play').addEventListener('click', function () {
-    if (w17Timer) { w17Stop('▶ Play 17 seconds'); return; }
-    if (w17T >= 17) w17T = 0;
-    this.textContent = '⏸ Pause';
-    w17Timer = setInterval(function () {
-      w17T = Math.min(17, w17T + 0.1);
-      w17Show();
-      if (w17T >= 17) { w17Stop('▶ Play it again'); toast('17 seconds, done. The porch is open.'); }
-    }, 100);
+  $('#story-next').addEventListener('click', function () {
+    stopAuto();
+    sceneI = sceneI === scenes.length - 1 ? 0 : sceneI + 1;
+    showScene();
   });
-  $$('[data-watch17]').forEach(function (b) {
-    b.addEventListener('click', function () { w17T = Number(b.getAttribute('data-watch17')); w17Show(); });
+  $('#story-back').addEventListener('click', function () {
+    stopAuto();
+    if (sceneI > 0) { sceneI--; showScene(); }
   });
-  $('#watch17-share').addEventListener('click', function () {
-    var text = 'The porch in 17 seconds: people first, glass half full, AI with the human at the center. https://darkotushev.com/#watch17';
-    if (navigator.share) { navigator.share({ title: 'Darko Tushev in 17 seconds', text: text, url: 'https://darkotushev.com/#watch17' }).catch(function () {}); }
-    else if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { toast('Link copied. Send it to a friend.'); }); }
+  $('#story-auto').addEventListener('click', function () {
+    if (autoTimer) { stopAuto(); return; }
+    if (sceneI === scenes.length - 1) { sceneI = 0; showScene(); }
+    this.textContent = '⏸ Pause'; this.setAttribute('aria-pressed', 'true');
+    autoTimer = setInterval(function () {
+      if (sceneI >= scenes.length - 1) { stopAuto(); return; }
+      sceneI++; showScene();
+      if (sceneI === scenes.length - 1) stopAuto();
+    }, reduced ? 9000 : 6500);
   });
-  w17Show();
+  $$('[data-call]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      myCall = b.getAttribute('data-call');
+      $$('[data-call]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $('#story-answer').textContent = calls[myCall];
+      $('#story-share').hidden = false; $('#story-copy').hidden = false;
+    });
+  });
+  function callText() {
+    var word = myCall ? myCall.charAt(0).toUpperCase() + myCall.slice(1) : 'Checking';
+    return 'My star moved this year. My call: ' + word + '. Stay, adjust, or shift, but never drift. https://darkotushev.com/#story';
+  }
+  $('#story-share').addEventListener('click', function () {
+    if (navigator.share) { navigator.share({ title: 'The star moved', text: callText(), url: 'https://darkotushev.com/#story' }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(callText()).then(function () { toast('Your line is copied. Send it to someone drifting.'); }); }
+  });
+  $('#story-copy').addEventListener('click', function () {
+    if (navigator.clipboard) { navigator.clipboard.writeText(callText()).then(function () { toast('Copied. Never drift.'); }); }
+  });
+  showScene();
 
   /* ---------- Article filters + 3D tilt ---------- */
   $$('#article-chips .chip').forEach(function (chip) {
