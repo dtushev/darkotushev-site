@@ -40,37 +40,46 @@ const searchIndex = [
     description: article.data.description,
     url: `/articles/${article.id}`,
     category: 'Field Note',
+    keywords: 'article writing read notes ' + shelfFor(article.id).label,
   })),
   ...allGuides.map((guide) => ({
     title: guide.data.title,
     description: guide.data.description,
     url: `/guides/${guide.id}`,
     category: 'Guide',
+    keywords: 'guide workflow tool playbook how to start',
   })),
   {
     title: "The Innovator's Dilemma",
     description: 'Understanding sustaining versus disruptive innovation in Enterprise AI.',
     url: '/library',
     category: 'Library / Mental Model',
+    keywords: 'book library dilemma innovation',
   },
   {
     title: 'Good Strategy Bad Strategy',
     description: 'How to diagnose challenges and focus overwhelming leverage.',
     url: '/library',
     category: 'Library / Executive Leadership',
+    keywords: 'book library strategy leverage',
   },
   {
     title: 'Contact & Advisory',
     description: 'Get in touch for enterprise AI strategy and consulting.',
     url: '/contact',
     category: 'Contact',
+    keywords: 'contact email talk hire advisory speak hello',
   },
   {
     title: 'Polaris Shift',
     description: "Don't just follow the North Star. Know when to move it.",
     url: 'https://polarisshift.com',
     category: 'Framework',
+    keywords: 'polaris framework north star strategy team leaders',
   },
+  { title: 'Nemo, Chief Morale Officer', description: 'Throw the ball. Get a tiny technology pep talk back.', url: '/#nemo', category: 'Porch', keywords: 'nemo dog morale smile fetch ball pep talk' },
+  { title: 'The map is redrawing itself', description: 'A short story about strategy, agents, and staying human.', url: '/#story', category: 'Porch', keywords: 'story map agents human strategy stay adjust shift' },
+  { title: 'Guides and workflows', description: 'Free playbooks you can actually use on a Tuesday.', url: '/guides', category: 'Guide', keywords: 'guides workflows tools playbooks start here' },
 ];
 ---
 
@@ -177,6 +186,14 @@ const searchIndex = [
         />
       </div>
       <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+    <div class="ask-chips" aria-label="Quick asks">
+      <span>Quick ask:</span>
+      <button type="button" data-ask="agentic commerce">Agentic commerce</button>
+      <button type="button" data-ask="guide workflow">I want a tool</button>
+      <button type="button" data-ask="polaris north star">Polaris</button>
+      <button type="button" data-ask="contact email">Talk to Darko</button>
+      <button type="button" data-ask="nemo morale">I need a smile</button>
     </div>
     <div class="adventures">
       <a href="#writing"><b>I have 3 minutes</b><span>One good read, human-sized →</span></a>
@@ -603,6 +620,9 @@ const searchIndex = [
   .porch .search-results a{display:block;padding:16px 22px;text-decoration:none;border-bottom:1px solid var(--line)}
   .porch .search-results a:last-child{border-bottom:0}
   .porch .search-results a:hover{background:rgba(13,115,119,.08)}
+  .porch .ask-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;color:var(--mut);font-size:14px}
+  .porch .ask-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+  .porch .ask-chips button:hover{border-color:var(--teal)}
   .porch .sr-cat{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
   .porch .sr-title{font-weight:800;font-size:17px;margin:3px 0}
   .porch .sr-desc{color:var(--mut);font-size:14px;line-height:1.45}
@@ -1008,19 +1028,26 @@ const searchIndex = [
 
   /* ---------- Concierge search ---------- */
   var searchInput = $('#global-search-input'), results = $('#search-results');
-  searchInput.addEventListener('input', function () {
-    var query = searchInput.value.trim().toLowerCase();
+  var synonyms = { shopping:'commerce journey', shop:'commerce', agent:'agentic', agents:'agentic', book:'library', books:'library', talk:'contact', hire:'contact', speak:'contact', dog:'nemo morale', smile:'nemo morale', tool:'guide workflow', tools:'guide workflow', team:'polaris framework' };
+  function askPorch() {
+    var raw = searchInput.value.trim().toLowerCase();
     results.replaceChildren();
-    if (query.length < 2) { results.classList.remove('open'); return; }
-    var hits = searchIndex.filter(function (item) {
-      return item.title.toLowerCase().includes(query) ||
-             item.description.toLowerCase().includes(query) ||
-             item.category.toLowerCase().includes(query);
-    }).slice(0, 7);
+    if (raw.length < 2) { results.classList.remove('open'); return; }
+    var terms = raw.split(/\s+/).flatMap(function (t) { return [t].concat((synonyms[t] || '').split(' ').filter(Boolean)); });
+    var hits = searchIndex.map(function (item) {
+      var score = 0;
+      terms.forEach(function (t) {
+        if (item.title.toLowerCase().includes(t)) score += 5;
+        if (item.category.toLowerCase().includes(t)) score += 3;
+        if ((item.keywords || '').toLowerCase().includes(t)) score += 3;
+        if (item.description.toLowerCase().includes(t)) score += 1;
+      });
+      return { item: item, score: score };
+    }).filter(function (h) { return h.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 7).map(function (h) { return h.item; });
     if (!hits.length) {
       var empty = document.createElement('div');
       empty.className = 'sr-empty';
-      empty.textContent = 'Nothing on the porch matches “' + searchInput.value.trim() + '” yet. Try “AI”.';
+      empty.textContent = 'Nothing on the porch matches that yet. Try a quick ask below, or search "guide".';
       results.appendChild(empty);
     }
     hits.forEach(function (item) {
@@ -1034,9 +1061,13 @@ const searchIndex = [
       results.appendChild(a);
     });
     results.classList.add('open');
+  }
+  searchInput.addEventListener('input', askPorch);
+  $$('.ask-chips button').forEach(function (btn) {
+    btn.addEventListener('click', function () { searchInput.value = btn.dataset.ask; searchInput.focus(); askPorch(); });
   });
   document.addEventListener('click', function (e) {
-    if (!e.target.closest('.search-shell')) results.classList.remove('open');
+    if (!e.target.closest('.search-shell') && !e.target.closest('.ask-chips')) results.classList.remove('open');
   });
   searchInput.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { results.classList.remove('open'); searchInput.blur(); }
