@@ -418,7 +418,16 @@ const searchIndex = [
       <h3 id="chapter-title">Veles, Macedonia</h3>
       <p id="chapter-body">Where the story starts. A small city, a big family table, and a habit that never left: people first, everything else is a tool.</p>
       <input id="journey-range" type="range" min="0" max="300" value="0" step="1" aria-label="Scrub through Darko's journey" />
-      <div class="stops" aria-hidden="true"><span>VELES</span><span>NEW JERSEY</span><span>PRODUCT</span><span>AI, NOW</span></div>
+      <div class="stops" role="group" aria-label="Jump to a chapter">
+        <button type="button" class="stop is-on" data-chapter="0" aria-pressed="true">VELES</button>
+        <button type="button" class="stop" data-chapter="1" aria-pressed="false">NEW JERSEY</button>
+        <button type="button" class="stop" data-chapter="2" aria-pressed="false">PRODUCT</button>
+        <button type="button" class="stop" data-chapter="3" aria-pressed="false">AI, NOW</button>
+      </div>
+      <div class="journey-foot">
+        <span id="journey-progress" aria-live="polite">Chapter 1 of 4</span>
+        <button class="play-btn" id="journey-copy" type="button">Copy this chapter</button>
+      </div>
     </div>
   </section>
 
@@ -739,6 +748,9 @@ const searchIndex = [
   .porch .track h3{font-size:clamp(34px,5vw,60px);letter-spacing:-.04em;line-height:.95;margin:10px 0}
   .porch .track p{color:#b9d6cf;line-height:1.62;max-width:640px;font-size:17px;min-height:84px;margin:0}
   .porch .stops{display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:10px;color:#9fc4bc;letter-spacing:.08em}
+  .porch .stop{background:none;border:1px solid transparent;color:#9fc4bc;font:inherit;letter-spacing:.08em;padding:10px 8px;min-height:44px;border-radius:999px;cursor:pointer}
+  .porch .stop.is-on{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.12)}
+  .porch .journey-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;color:#9fc4bc;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em}
 
   /* Guides */
   .porch .guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
@@ -1403,7 +1415,26 @@ const searchIndex = [
     $('#chapter-body').textContent = chapters[i][2];
     jIcon.textContent = chapters[i][3];
     jIcon.style.transform = 'translateX(' + (Number(jRange.value) / 300 * 180) + 'px)';
+    $('#journey-progress').textContent = 'Chapter ' + (i + 1) + ' of 4';
+    document.querySelectorAll('.stop').forEach(function (b) {
+      var on = Number(b.getAttribute('data-chapter')) === i;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
+  document.querySelectorAll('.stop').forEach(function (b) {
+    b.addEventListener('click', function () {
+      jRange.value = String(Number(b.getAttribute('data-chapter')) * 100);
+      showChapter();
+    });
+  });
+  $('#journey-copy').addEventListener('click', function () {
+    var i = Math.min(3, Math.round(Number(jRange.value) / 100));
+    var text = chapters[i][1] + ': ' + chapters[i][2] + ' darkotushev.com/#journey';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Chapter copied. Send it to a fellow traveler.'); }, function () { toast(text); });
+    } else { toast(text); }
+  });
   jRange.addEventListener('input', showChapter);
   var playing = false, playTimer;
   $('#journey-play').addEventListener('click', function () {
