@@ -4,6 +4,48 @@ import { getCollection } from 'astro:content';
 
 // Fetch all guides from the Keystatic CMS
 const guides = await getCollection('guides');
+
+// Plain-language lanes, mapped by slug so no content files need to change.
+const lanes: Record<string, { id: string; label: string }> = {
+    'the-90-day-never-fall-behind-personal-ai-fluency-roadmap': { id: 'personal', label: 'Start with yourself' },
+    'the-geo-and-narrative-data-guide': { id: 'commerce', label: 'Commerce and customers' },
+    'the-human-centered-ai-experimentation-playbook': { id: 'decisions', label: 'Make better decisions' },
+    'the-human-vs-agent-decision-rights-mapping-canvas': { id: 'decisions', label: 'Make better decisions' },
+    'the-modern-customer-journey-blueprint': { id: 'commerce', label: 'Commerce and customers' },
+    'the-post-purchase-trust-playbook': { id: 'commerce', label: 'Commerce and customers' },
+};
+
+const laneFor = (id: string) => lanes[id] ?? { id: 'decisions', label: 'Make better decisions' };
+const byId = (id: string) => guides.find((guide) => guide.id === id);
+
+// The start-here path: confidence first, then the approval line, then your lane.
+const startHere = [
+    {
+        step: '1',
+        title: 'Build your confidence',
+        copy: 'Start with yourself. Small reps, no noise, and a pace you can actually keep.',
+        guide: byId('the-90-day-never-fall-behind-personal-ai-fluency-roadmap'),
+    },
+    {
+        step: '2',
+        title: 'Draw the approval line',
+        copy: 'Agents are getting closer to the buy button in banking, stores and grocery. Decide what they can do alone, and what still needs a human yes.',
+        guide: byId('the-human-vs-agent-decision-rights-mapping-canvas'),
+    },
+    {
+        step: '3',
+        title: 'Pick your lane',
+        copy: 'Commerce folks, go to the customer journey. Everyone else, learn to run experiments people trust.',
+        guide: byId('the-modern-customer-journey-blueprint'),
+    },
+].filter((item) => item.guide);
+
+const filters = [
+    { id: 'all', label: 'All guides' },
+    { id: 'personal', label: 'Start with yourself' },
+    { id: 'decisions', label: 'Make better decisions' },
+    { id: 'commerce', label: 'Commerce and customers' },
+];
 ---
 
 <Layout title="Guides & Workflows | Darko Tushev" description="My open-source library of workflows and strategic playbooks.">
@@ -11,13 +53,68 @@ const guides = await getCollection('guides');
         <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-[#18181B] dark:text-[#F4F4F5] mb-6">
             Guides & Workflows 🛠️
         </h1>
-        <p class="text-xl text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-12">
+        <p class="text-xl text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-10">
             I am always tinkering with new systems to make life a little easier. This is my open-source library where I share my favorite workflows, strategic playbooks, and side projects. Everything here is completely free to use.
         </p>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div class="mb-12 rounded-3xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/40 p-6 sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300 mb-2">New here? Start here</p>
+            <h2 class="text-2xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2">Three steps, in order. No homework.</h2>
+            <p class="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-6">
+                Read one, try one small thing, then move on. That is the whole system.
+                <a href="https://agenticcommercedaily.com/ec-ai-news-digest-2026-12-30/" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-700 hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200 underline underline-offset-2">Today's signal</a>
+                is a good reminder of why step 2 matters: purchase flows are opening to agents, so the approval line is the whole game.
+            </p>
+            <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 list-none p-0 m-0">
+                {startHere.map((item) => (
+                    <li class="rounded-2xl bg-white dark:bg-[#09090B] border border-gray-200 dark:border-gray-800 p-5 flex flex-col">
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white text-sm font-bold mb-3" aria-hidden="true">{item.step}</span>
+                        <h3 class="font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2">{item.title}</h3>
+                        <p class="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-4 flex-grow">{item.copy}</p>
+                        <a href={`/guides/${item.guide!.id}`} class="text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+                            {item.guide!.data.title} &rarr;
+                        </a>
+                    </li>
+                ))}
+            </ol>
+        </div>
+
+        <div class="mb-8">
+            <div class="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter guides by lane">
+                {filters.map((filter, index) => (
+                    <button
+                        type="button"
+                        data-guide-filter={filter.id}
+                        aria-pressed={index === 0 ? 'true' : 'false'}
+                        class="guide-filter-btn rounded-full border px-4 py-2 text-sm font-medium transition-colors border-gray-300 dark:border-gray-700 text-[#18181B] dark:text-[#F4F4F5] hover:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    >
+                        {filter.label}
+                    </button>
+                ))}
+            </div>
+            <label class="block">
+                <span class="sr-only">Search guides</span>
+                <input
+                    id="guide-search"
+                    type="search"
+                    placeholder="Search guides, like trust, journey, or approval"
+                    class="w-full rounded-2xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#09090B] px-4 py-3 text-sm text-[#18181B] dark:text-[#F4F4F5] placeholder:text-[#71717A] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                />
+            </label>
+            <p id="guide-count" class="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-3" aria-live="polite">
+                Showing {guides.length} of {guides.length} guides
+            </p>
+        </div>
+
+        <div id="guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
             {guides.map(guide => (
-                <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-[#09090B] shadow-sm flex flex-col">
+                <div
+                    data-guide-card
+                    data-lane={laneFor(guide.id).id}
+                    data-search={`${guide.data.title} ${guide.data.description} ${laneFor(guide.id).label}`.toLowerCase()}
+                    class="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-[#09090B] shadow-sm flex flex-col"
+                >
+                    <p class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300 mb-3">{laneFor(guide.id).label}</p>
                     <h2 class="text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-3">{guide.data.title}</h2>
                     <p class="text-sm text-[#52525B] dark:text-[#A1A1AA] mb-6 flex-grow">{guide.data.description}</p>
                     <a href={`/guides/${guide.id}`} class="text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
@@ -26,5 +123,52 @@ const guides = await getCollection('guides');
                 </div>
             ))}
         </div>
+        <p id="guide-empty" class="hidden text-center text-[#52525B] dark:text-[#A1A1AA] py-10">
+            Nothing matches that yet. Try a shorter word, or tap All guides. The good stuff is still here.
+        </p>
     </section>
+
+    <script>
+        const buttons = Array.from(document.querySelectorAll('[data-guide-filter]'));
+        const cards = Array.from(document.querySelectorAll('[data-guide-card]'));
+        const search = document.getElementById('guide-search');
+        const count = document.getElementById('guide-count');
+        const empty = document.getElementById('guide-empty');
+        let activeLane = 'all';
+
+        function paintButtons() {
+            buttons.forEach((button) => {
+                const isActive = button.getAttribute('data-guide-filter') === activeLane;
+                button.setAttribute('aria-pressed', String(isActive));
+                button.classList.toggle('bg-blue-600', isActive);
+                button.classList.toggle('text-white', isActive);
+                button.classList.toggle('border-blue-600', isActive);
+            });
+        }
+
+        function applyFilter() {
+            const query = (search && 'value' in search ? String(search.value) : '').trim().toLowerCase();
+            let shown = 0;
+            cards.forEach((card) => {
+                const lane = card.getAttribute('data-lane') || '';
+                const haystack = card.getAttribute('data-search') || '';
+                const visible = (activeLane === 'all' || lane === activeLane) && (!query || haystack.includes(query));
+                card.classList.toggle('hidden', !visible);
+                if (visible) shown += 1;
+            });
+            if (count) count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' guides';
+            if (empty) empty.classList.toggle('hidden', shown !== 0);
+        }
+
+        buttons.forEach((button) => {
+            button.addEventListener('click', () => {
+                activeLane = button.getAttribute('data-guide-filter') || 'all';
+                paintButtons();
+                applyFilter();
+            });
+        });
+        if (search) search.addEventListener('input', applyFilter);
+        paintButtons();
+        applyFilter();
+    </script>
 </Layout>
