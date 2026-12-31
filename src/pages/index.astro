@@ -258,6 +258,25 @@ const searchIndex = [
         </ul>
       </div>
     </div>
+    <div class="box porch-2026" id="porch-2026">
+      <span class="k">2026 from the porch · from the public notes only</span>
+      <h3 class="porch-2026-title">This year kept asking one question: can we build faster and stay human?</h3>
+      <p class="porch-note-sub">Four threads ran through the writing. Pick the one you need, then pick a word for 2027. Small, honest, yours.</p>
+      <div class="porch-2026-grid">
+        <a href="/articles/ai-can-help-us-build-faster-can-it-help-us-think-better"><b>Build faster. Think better?</b><span>Speed is easy to count. Judgment is the work.</span></a>
+        <a href="/articles/we-optimize-for-every-metric-except-the-one-that-actually-matters"><b>The metric that matters</b><span>People first is a design decision, made daily.</span></a>
+        <a href="/articles/i-asked-real-humans-about-ai-shopping-they-asked-me-if-i-was-okay"><b>Ask real humans</b><span>Agents may shop someday. Trust still starts with people.</span></a>
+        <a href="/articles/a-love-letter-to-the-ai-skeptics-why-there-s-reason-for-optimism"><b>Optimism, with eyes open</b><span>Half full is not naive. It is a practice.</span></a>
+      </div>
+      <p class="porch-2026-q" id="porch-2027-q">My word for 2027 is still open. Choose yours:</p>
+      <div class="porch-note-btns" role="group" aria-label="Pick a word for 2027">
+        <button class="btn ghost porch-word" type="button" data-word="Build" data-line="Build one useful thing, share it, learn in public.">Build</button>
+        <button class="btn ghost porch-word" type="button" data-word="Think" data-line="Slow down where the decision matters. Speed everywhere else.">Think</button>
+        <button class="btn ghost porch-word" type="button" data-word="Care" data-line="Make the technology feel like a good neighbor.">Care</button>
+        <button class="btn ghost porch-word" type="button" data-word="Play" data-line="Keep the ball in the air. Nemo approves this strategy.">Play</button>
+        <button class="btn solid" id="porch-2027-copy" type="button">Copy my 2027 line</button>
+      </div>
+    </div>
     <div class="box porch-note" id="porch-note">
       <span class="k">A note from the porch · a fresh one every day</span>
       <p class="porch-note-text" id="porch-note-text" aria-live="polite">Good tools make people more human, not less. Start there and the rest gets easier.</p>
@@ -685,6 +704,14 @@ const searchIndex = [
   .porch .porch-note-sub{color:var(--mut);line-height:1.5;margin:12px 0 0}
   .porch .porch-note-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
   .porch .porch-note-btns .btn{min-height:48px;cursor:pointer}
+  .porch .porch-2026{margin-top:18px;text-align:left}
+  .porch .porch-2026-title{font-family:Newsreader,Georgia,serif;font-size:clamp(26px,3.6vw,38px);line-height:1.2;margin:14px 0 0;max-width:860px}
+  .porch .porch-2026-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+  .porch .porch-2026-grid a{display:block;padding:16px;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:inherit;line-height:1.45}
+  .porch .porch-2026-grid b{display:block;margin-bottom:6px}
+  .porch .porch-2026-grid span{color:var(--mut)}
+  .porch .porch-2026-q{font-weight:800;margin:22px 0 0}
+  .porch .porch-word[aria-pressed="true"]{outline:3px solid var(--coral);outline-offset:2px}
 
   /* Nemo game */
   .porch .game{background:linear-gradient(#ffe3b3 0 56%,#f2c98a 56% 73%,#2a9d9b 73%);
@@ -1126,6 +1153,26 @@ const searchIndex = [
       } else { toast(text); }
     });
   }
+
+  /* ---------- 2026 porch recap: pick a word for 2027 ---------- */
+  var wordBtns = document.querySelectorAll('.porch-word');
+  var wordQ = $('#porch-2027-q'), wordLine = 'My word for 2027 is still open, and that is fine. Start small, stay human.';
+  wordBtns.forEach(function (btn) {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function () {
+      wordBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      wordLine = 'My word for 2027: ' + btn.dataset.word + '. ' + btn.dataset.line;
+      if (wordQ) wordQ.textContent = wordLine;
+    });
+  });
+  var wordCopy = $('#porch-2027-copy');
+  if (wordCopy) wordCopy.addEventListener('click', function () {
+    var text = wordLine + ' darkotushev.com/#porch-2026';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Copied. See you on the porch in 2027.'); }, function () { toast(text); });
+    } else { toast(text); }
+  });
 
   /* ---------- Glass half full ---------- */
   var glassRange = $('#glass-range'), glassWater = $('#glass-water'), glassMsg = $('#glass-msg');
