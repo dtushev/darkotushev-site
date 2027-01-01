@@ -1,8 +1,9 @@
 @import "tailwindcss";
-@import "tailwindcss";
-@import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Anchor jumps land below the sticky header, not under it. */
+html {
+    scroll-padding-top: 6rem;
+}
